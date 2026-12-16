@@ -55,9 +55,9 @@ main{min-height:calc(100vh - 140px)}
 
 <form id="ytf"><input type="text" id="ytu" inputmode="url" placeholder="Ou cole um link do YouTube" aria-label="Link do YouTube"><button>Usar link</button></form>
 <div id="ytp" hidden><div id="ytb"><a id="yta" target="_blank" rel="noopener">1. Abrir o vídeo</a><button id="ytl" class="hot">2. Ouvir aqui, ao vivo</button></div><p id="yts" role="status"></p><p class="soft" style="font-size:15px">O som do vídeo passa pelo equalizador ao vivo. Para separar instrumentos, use um arquivo de música.</p></div>
-<div class="card"><h3>Ouça o que cada parte faz</h3><div class="row" id="qc"></div><p id="qt" role="status" class="soft">Toque e compare.</p></div></div>
+</div>
 <div id="hoje"><h2>Hoje</h2><div id="plan"></div><div id="num"></div></div></div>
-<p class="soft" style="font-size:14px;margin:36px 0 0">Separação com o Spleeter, modelo aberto da Deezer (licença MIT). Tudo roda no seu aparelho.</p></div></section>
+</div></section>
 
 <style>#au{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 #idx details{border-top:2px solid #0b383d;padding:4px 0}#idx summary{font:700 18px/44px "Barlow Semi Condensed",sans-serif;cursor:pointer}
@@ -134,6 +134,7 @@ main{min-height:calc(100vh - 140px)}
 <section class="band" data-tab="mesa" id="mesa" style="background:var(--pan)"><div class="in"><div class="mtop"><h2 id="mt_">Mesa digital</h2><div class="seg"><button data-w="mesa">Mesa</button><button data-w="fones">Fones</button><button data-w="mics">Microfones</button></div></div>
 <p id="mh" role="status">Suba e desça os volumes. Toque em EQ para mexer no grave, no médio e no agudo do canal.</p>
 <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button id="mfull" aria-pressed="false">Mesa completa</button></div><div id="con"><div id="scr"></div><div id="side"></div><div id="low"><div id="lay"></div><div id="bank"></div><div id="mst"></div></div></div>
+<div class="card" id="qcw"><h3>Ouça o que cada parte faz</h3><div class="row" id="qc"></div><p id="qt" role="status" class="soft">Toque e compare.</p></div>
 <div id="bz"><h3>Treino: bagunçar e consertar</h3><button id="bgo" class="hot">Bagunçar a mesa</button><div class="seg" id="bvl"></div><button id="bref" hidden>Ouvir como era</button><button id="bck" hidden>Conferir</button><button id="bx" hidden>Sair do treino</button><p id="bt" role="status"></p></div>
 <dialog id="qd" aria-labelledby="qn"><div id="qt_"><button id="qp_" aria-label="Canal anterior">‹</button><div><span id="qnum"></span><h3 id="qn"></h3></div><button id="qn_" aria-label="Próximo canal">›</button><button id="qx">Fechar</button></div>
 <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H400" class="z"/><path id="qa"/><path id="ql"/></svg>
@@ -146,7 +147,7 @@ main{min-height:calc(100vh - 140px)}
 <div class="mt" id="mbig"><i id="mmt"></i></div><p id="mlv" style="font-weight:600">Microfone desligado</p><canvas id="mcv" role="img" aria-label="Espectro da sua voz, do grave ao agudo"></canvas>
 <div class="row" style="margin:14px 0"><button id="mby" aria-pressed="false">Ouvir sem tratamento</button><button id="mhe" disabled aria-pressed="false">Me ouvir ao vivo no fone</button><button id="muse" disabled>Usar a gravação no site todo</button></div>
 <div id="mk"></div><h3>Pontos de partida</h3><div class="row" id="mpr"></div>
-<p class="soft" style="margin-top:18px">Para cantar por cima: separe uma música, aperte Mudo na voz na Mesa, toque e ligue o seu retorno aqui. Sua voz não sai do aparelho.</p></div></div></div></section>
+<p class="soft" style="margin-top:18px">Para cantar por cima: separe uma música, aperte Mudo na voz na Mesa, toque e ligue o seu retorno aqui. Sua voz não sai do aparelho.</p></div></div><p class="soft" style="font-size:14px;margin:36px 0 0">Separação com o Spleeter, modelo aberto da Deezer (licença MIT). Tudo roda no seu aparelho.</p></div></section>
 
 <style>
 #mgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px}#mcan{height:clamp(280px,42vw,430px);background:#072a2e;border-radius:14px;touch-action:pan-y}#mtx{min-height:3em;margin:12px 0}
@@ -464,7 +465,7 @@ $('ytl').onclick=async()=>{init();ctx.resume();try{
  if(!navigator.mediaDevices?.getDisplayMedia)throw 0;
  const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{suppressLocalAudioPlayback:true,echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),au=st.getAudioTracks();
  if(!au.length){st.getTracks().forEach(t=>t.stop());$('yts').textContent='Faltou o som. Tente de novo, escolha a aba do vídeo e marque “Compartilhar também o áudio da guia”.';return}
- const n=ctx.createMediaStreamSource(new MediaStream(au));demo=held=null;if(playing)stop();use({kind:'live',name:'YouTube ao vivo',tr:[trk('YouTube','Som da aba do navegador.')],bufs:null,end(){n.disconnect();st.getTracks().forEach(t=>{t.onended=null;t.stop()})}});n.connect(N.ch[0].ga);au[0].onended=()=>{stop();useBand()};start();$('yts').textContent='Ligado. O som do vídeo está passando por aqui. Use os botões de cortar ou a aba Equalizador.'}
+ const n=ctx.createMediaStreamSource(new MediaStream(au));demo=held=null;if(playing)stop();use({kind:'live',name:'YouTube ao vivo',tr:[trk('YouTube','Som da aba do navegador.')],bufs:null,end(){n.disconnect();st.getTracks().forEach(t=>{t.onended=null;t.stop()})}});n.connect(N.ch[0].ga);au[0].onended=()=>{stop();useBand()};start();$('yts').textContent='Ligado. O som do vídeo está passando por aqui. Use os botões de cortar na Mesa ou a aba Equalizador.'}
  catch(e){$('yts').textContent=e?.name=='NotAllowedError'&&!window.claude?'Você cancelou. Aperte de novo e escolha a aba do vídeo.':'Aqui isso é bloqueado. Abra o arquivo treino-de-ouvido-2.html no Chrome do computador.'}};
 
 /* desenhos: w,h e portas p = nome:[x,y,sentido,tipo,rótulo] */
@@ -682,7 +683,7 @@ function screen(){
  if(page=='fx')h=`<div class="fxs">${[['Reverb de sala','Curto. Voz e caixa.'],['Reverb de igreja','Longo. Use pouco.'],['Delay','Eco no tempo da banda.'],['Chorus','Um som vira vários.']].map(([n,t],k)=>`<button data-fx="${k}" aria-pressed="${fxt==k}"><b>${n}</b>${t}</button>`).join('')}</div><div class="ks" style="margin-top:14px">${knob('er')}${knob('a2')}</div>`;
  if(page=='cena'){const k=Object.keys(S._c??={});h=`<div class="fxs">${['Zerada','Louvor calmo','Banda cheia','Voz e violão'].map((n,i)=>`<button data-cn="${i}"><b>${n}</b>Pronta</button>`).join('')}${k.map((n,i)=>`<button data-cs="${i}"><b>${esc(n)}</b>Sua cena</button>`).join('')}</div><form id="cnf" class="row" style="margin-top:14px"><input type="text" id="cnn" maxlength="24" placeholder="Nome da cena" aria-label="Nome da cena"><button>Salvar a mesa agora</button></form>`}
  s.innerHTML=tabs+`<div class="pc">${h}</div>`}
-function desk(){setMics();$('con').classList.toggle('simp',!full&&view=='mesa');$('mfull').hidden=view!='mesa';press($('mfull'),full);if(!slot(sel))sel=0;document.querySelectorAll('[data-w]').forEach(b=>press(b,b.dataset.w==view));$('mt_').textContent={mesa:'Mesa digital',fones:'Fones dos músicos',mics:'Microfones'}[view];$('con').hidden=view=='mics';$('mcs').hidden=view!='mics';$('bz').hidden=view!='mesa';if(view=='mics')micPage();else{screen();sidep();bank()}paint()}
+function desk(){setMics();$('con').classList.toggle('simp',!full&&view=='mesa');$('mfull').hidden=view!='mesa';press($('mfull'),full);if(!slot(sel))sel=0;document.querySelectorAll('[data-w]').forEach(b=>press(b,b.dataset.w==view));$('mt_').textContent={mesa:'Mesa digital',fones:'Fones dos músicos',mics:'Microfones'}[view];$('con').hidden=view=='mics';$('mcs').hidden=view!='mics';$('qcw').hidden=$('bz').hidden=view!='mesa';if(view=='mics')micPage();else{screen();sidep();bank()}paint()}
 const RC={Voz:[100,1,400,-3,3500,2],Bumbo:[0,0,350,-5,4000,3],Caixa:[80,0,500,-3,4000,2],Chimbal:[300,3,500,-4,9000,1],Baixo:[0,0,300,-3,1000,2],Teclado:[80,0,400,-3,4000,1],Guitarra:[90,0,400,-2,3000,2],'Violão':[100,0,200,-4,4500,2],'Órgão':[100,0,350,-3,4000,0],Coral:[150,0,400,-3,4000,2],Pratos:[300,3,600,-3,9000,1],'Meia-lua':[300,3,600,-3,8000,1]};
 /* ponto de partida: corte de grave, um médio e um agudo, para caber nos três controles */
 function recipe(c){const R=RC[c.n.replace(/ \d+$/,'')]||(/voz|mic/i.test(c.n)?RC.Voz:[0,0,300,-2,4000,1]);c.eq=DEQ();c.hp=R[0]>0;if(c.hp)c.hf=R[0];c.eq[1]=[R[2],R[3],1];c.eq[3]=[R[4],R[5],.8]}
