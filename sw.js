@@ -1,0 +1,14 @@
+/* Liga o isolamento da página (COOP e COEP), necessário para usar vários núcleos do processador na separação em 6 partes.
+   Não guarda nada em cache: só acrescenta os dois cabeçalhos ao abrir a página. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  if (e.request.mode !== 'navigate') return;
+  e.respondWith(fetch(e.request).then(r => {
+    if (!r.status || r.type === 'opaqueredirect') return r;
+    const h = new Headers(r.headers);
+    h.set('Cross-Origin-Opener-Policy', 'same-origin');
+    h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+    return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  }));
+});
