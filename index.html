@@ -182,13 +182,36 @@ main{min-height:calc(100vh - 140px)}
 #treino #ans .ok,#treino #ko .ok{background:#7fe0a8;color:#0d2a1c;opacity:1;animation:pu2 .4s}#treino #ans .no,#treino #ko .no{background:#ff5a4a;color:#2a0707;opacity:.85}@keyframes pu2{50%{transform:scale(1.08)}}#ans .out{visibility:hidden}#go{min-width:180px;min-height:56px;font-size:20px}#go:disabled{display:none}
 #fim{grid-column:1/-1;text-align:center}#fim b{display:block;font:700 64px/1.1 "Barlow Semi Condensed",sans-serif;color:#ffd35c}#fim span{font-size:20px;font-weight:600}
 @media(max-width:600px){#kinds{grid-template-columns:repeat(2,minmax(0,1fr))}#treino #kinds button{min-height:160px;font-size:17px}#ab button{min-width:0;flex:1}#dots{order:9;width:100%;justify-content:center}}
+#mxg{padding-bottom:40px}.mxsrc{margin:6px 0 14px}#mxmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+#treino #mxmap button{display:grid;gap:6px;justify-items:start;text-align:left;min-height:150px;padding:16px;border:0;border-bottom:6px solid #0004;border-radius:20px;background:var(--k);color:#1c0d38;font-size:21px;line-height:1.15;transition:transform .15s}#mxmap button:not(:disabled):hover{transform:translateY(-5px) rotate(-1deg)}#mxmap button:disabled{opacity:.45}#mxmap small{font:600 14px Barlow,sans-serif}#mxmap span{font-size:20px;letter-spacing:2px;align-self:end}#mxmap b{font:600 14px Barlow,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.mxh{display:flex;gap:14px;align-items:center}.mxh b{font:700 22px "Barlow Semi Condensed",sans-serif}#mxt{font-size:17px;font-weight:600;min-height:3em;max-width:80ch;margin:12px 0}.mxs{color:#ffd35c;font-size:26px;letter-spacing:3px}.mxa{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.mxa button{min-height:52px;min-width:170px;font-size:18px}.mxdica{font-size:14px;opacity:.85;margin-top:12px}
+.yam{background:linear-gradient(#d9dce1,#b9bdc4);border-radius:16px;padding:14px;color:#1c2330;box-shadow:0 10px 30px #0008;border-bottom:8px solid #8c9099;overflow-x:auto}
+.ytop{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline;border-bottom:3px solid #23366e;padding-bottom:6px;margin-bottom:12px}.ylogo{font:900 22px/1 Arial,sans-serif;letter-spacing:4px;color:#23366e}.ymod{font:700 12px Arial,sans-serif;letter-spacing:1px;color:#23366e}
+.ymid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-bottom:14px}
+.lcd{background:#a9d46b;border:10px solid #2a2f38;border-radius:8px;box-shadow:inset 0 0 18px #4f7a1a88;color:#14280a;font:700 13px/1.25 "Courier New",monospace;padding:8px 10px;min-height:230px;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px}
+.lcd .ylt{display:flex;justify-content:space-between;border-bottom:2px solid #14280a;padding-bottom:3px}.lcd svg{width:100%;height:110px;border:1px solid #2c4a12;background:#b7dc7d}.lcd .ylv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:12px}.lcd .ylv span{border:1px solid #2c4a12;padding:3px}.lcd .ylv .on{background:#14280a;color:#a9d46b}.ylp{font-size:13px}
+.ysel{background:#2a3a6b;border-radius:10px;padding:10px;color:#e8ecf7;display:grid;gap:8px;justify-items:center;align-content:start}.yl{margin:0;font:700 11px Arial,sans-serif;letter-spacing:1.5px;color:#9fb3e6;justify-self:start}.ysel small{font-size:12px;opacity:.8;text-align:center}
+.yam .bb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.yam .bb button,.yam .st button{min-height:38px;padding:3px 2px;font:700 11px Arial,sans-serif;border:0;border-radius:5px;background:#e7e9ee;color:#1c2330;box-shadow:0 3px 0 #7d828c;display:grid;justify-items:center;gap:2px}.yam .bb button i,.yam .st button i{width:14px;height:5px;border-radius:2px;background:#5a5f68}.yam .bb button.on i{background:#ffb02e;box-shadow:0 0 8px #ffb02e}
+.yam .kk{display:flex;gap:12px}.ykn{display:grid;justify-items:center;gap:4px;font:700 10px Arial,sans-serif;letter-spacing:.5px}.ykn i{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#56607a,#1b2030 70%);border:3px solid #0d1018;position:relative;cursor:ns-resize;transform:rotate(var(--r));touch-action:none}.ykn i::after{content:"";position:absolute;left:50%;top:4px;width:4px;height:15px;margin-left:-2px;border-radius:2px;background:#fff}.ykn.dis{opacity:.4}.ykn.dis i{cursor:not-allowed}.ykn i:focus-visible{outline:3px solid #ffd35c}
+.ych{display:flex;gap:8px;min-width:max-content}.yam .st{width:84px;background:#c7cbd2;border-radius:8px;padding:6px;display:grid;justify-items:center;gap:6px;border:2px solid transparent}.yam .st.sel{border-color:#ffb02e;background:#d5d9df}.yam .st.ms{background:#aeb3bb;margin-left:10px}
+.yam .sc{background:#20252f;color:#cfe3ff;font:700 11px Arial,sans-serif;width:100%;text-align:center;border-radius:4px;padding:4px 2px;line-height:1.2;min-height:40px}.yam .sc b{font-size:12px;color:#fff;overflow-wrap:anywhere}
+.yam .mt{width:12px;height:64px;background:#20252f;border-radius:3px;position:relative;overflow:hidden}.yam .mt b{position:absolute;left:0;right:0;bottom:0;background:#3fd35c}.yam .mt b.y{background:#ffd35c}.yam .mt b.x{background:#ff4a3a}
+.yam .st button{width:100%}.yam .st .sl.on i{background:#ffb02e;box-shadow:0 0 8px #ffb02e}.yam .st .so.on i{background:#ffe23a;box-shadow:0 0 8px #ffe23a}.yam .st .onb.on i{background:#3fd35c;box-shadow:0 0 8px #3fd35c}
+.yam .fd{position:relative;width:60px;height:230px;cursor:ns-resize;touch-action:none}.yam .fd::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:6px;margin-left:-3px;background:#20252f;border-radius:3px}.yam .fd>b{position:absolute;left:50%;width:44px;height:26px;margin:0 0 -5px -22px;background:linear-gradient(#f4f1e8,#b9b3a3 45%,#8c8676 50%,#d6d0c0);border-radius:4px;box-shadow:0 3px 4px #0006;transform:translateY(0)}.yam .fd:focus-visible{outline:3px solid #ffb02e;border-radius:6px}
+.yam .sk{position:absolute;left:0;top:8px;bottom:8px;display:flex;flex-direction:column;justify-content:space-between;font:700 8px Arial,sans-serif;color:#4a505b;font-style:normal}.yam .sk em{font-style:normal}.yam .dv{font:700 12px "Courier New",monospace;background:#20252f;color:#a9d46b;padding:2px 4px;border-radius:3px;min-width:48px;text-align:center}
+@media(max-width:760px){.ymid{grid-template-columns:1fr}}
+.yam.blind .dv,.yam.blind .ylv span,.yam.blind .ylp{color:transparent;text-shadow:0 0 7px #14280a99}.yam.blind .dv{text-shadow:0 0 7px #a9d46b99}
 
 #kn{max-width:820px;margin:auto}#kcs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}#kv svg{height:170px;width:auto;max-width:100%;display:block;margin:0 0 14px;background:#f3f8f0;border-radius:14px;padding:12px;color:#0b383d}#kp{font-weight:600;margin:0 0 6px}#kt{margin:0 0 16px}#ko{display:grid;gap:10px}#ko button{text-align:left}#kr{font-size:18px;font-weight:600;min-height:3em;margin:16px 0}
 </style>
-<section class="band" data-tab="testes" id="treino"><div class="in"><div class="gtop"><div><h2>Testes</h2><div class="seg"><button data-ts="o">Ouvido</button><button data-ts="c">Conhecimento</button><button data-ts="p">Prova de 20</button></div></div><div id="xp"><b id="xn"></b><i><b id="xb"></b></i><span id="xt"></span></div></div>
+<section class="band" data-tab="testes" id="treino"><div class="in"><div class="gtop"><div><h2>Testes</h2><div class="seg"><button data-ts="o">Ouvido</button><button data-ts="c">Conhecimento</button><button data-ts="p">Prova de 20</button><button data-ts="m">Mixagem</button></div></div><div id="xp"><b id="xn"></b><i><b id="xb"></b></i><span id="xt"></span></div></div>
 <div id="stage" hidden><i class="lt"></i><i class="lt"></i><i class="lt"></i><div id="boom"></div><div id="crowd"></div><div id="pop"></div><button id="dress">Mudar visual</button></div>
 <div id="ouv"><div id="sel_"><p id="qsrc"></p><div class="row" id="lvls"></div><div id="kinds"></div><details id="plc"><summary>Seu placar</summary><div class="n" id="pct">–</div><p id="tot"></p><div id="bars"></div><button id="zero">Zerar placar</button></details></div>
 <div id="game" hidden><div id="hud"><button id="quit">Sair</button><b id="gn"></b><div id="dots"></div><span id="cmb"></span><b id="pts">0</b></div><p id="msg" role="status"></p><div id="ab"><button id="A" disabled aria-pressed="false">Normal</button><button id="B" disabled aria-pressed="false">Alterado</button></div><div id="ans"></div><div id="act"><button id="dica">Dica</button><button id="go" class="hot">Começar</button></div></div></div>
+<div id="mxg" hidden><p id="mxsrc" class="mxsrc"></p><div id="mxmap"></div>
+<div id="mxplay" hidden><div class="mxh"><button id="mxquit">Sair</button><b id="mxn"></b></div><p id="mxt" role="status"></p><div class="mxa"><button id="mxref" aria-pressed="false">Ouvir o certo</button><button id="mxok" class="hot">Pronto</button></div>
+<div class="yam"><div class="ytop"><span class="ylogo">YAMAHA</span><span class="ymod">01V96 · DIGITAL MIXING CONSOLE</span></div><div class="ymid"><div id="mxlcd" class="lcd"></div><div id="mxsel" class="ysel"></div></div><div id="mxch" class="ych"></div></div>
+<p class="mxdica">Dica: clique no SEL de um canal para editar o PAN e o EQ dele à direita. Arraste os botões redondos para cima ou para baixo (ou use a rodinha do mouse). Duplo clique volta o botão para o meio.</p></div></div>
 <div id="kn" hidden><div id="kcs"></div><p id="kp"></p><div id="kv"></div><h2 id="kt"></h2><div id="ko"></div><p id="kr" role="status"></p><button id="kg" hidden>Próxima</button></div></div></section>
 </main>
 <style>#bar{position:fixed;inset:auto 0 0;z-index:6;background:#072a2e;color:#f3f8f0;border-top:2px solid var(--hot);padding:10px max(5vw,16px)}
@@ -923,6 +946,84 @@ function endRound(){const ok=R.r.filter(x=>x).length,st=ok>=9?3:ok>=7?2:ok>=5?1:
 $('dica').onclick=()=>{if(!R?.h||!q||q.done)return;R.h--;const w=[...document.querySelectorAll('#ans button')].filter((b,i)=>i!=q.a&&!b.classList.contains('out'));sh(w).slice(0,C.ceil(w.length/2)).forEach(b=>b.classList.add('out'));hud()};
 $('dress').onclick=()=>{const n=((S._cor||0)*4+(S._hat||0)+1)%20;S._cor=n>>2;S._hat=n%4;save();boom()};
 const bb=new Float32Array(1024);setInterval(()=>{if(!ctx||tab!='testes'||$('stage').hidden||!playing)return;N.an.getFloatTimeDomainData(bb);let e=0;for(const x of bb)e+=x*x;$('boom').style.setProperty('--b',C.min(1,C.sqrt(e/1024)*4).toFixed(2))},50);
+/* ===== jogo de mixagem na mesa Yamaha 01V96 =====
+   O site bagunça a mesa e a pessoa conserta de ouvido: faders, PAN e o EQ de 4 bandas (LOW, LOW-MID, HIGH-MID, HIGH).
+   "O certo" muda a cada rodada (volumes e EQ um pouco diferentes), para não dar para acertar só olhando a posição dos faders.
+   Durante a partida os números ficam escondidos: vale o ouvido. */
+const MXF=[['Um fader fora','Um instrumento ficou alto ou baixo demais. Ache qual e volte o fader.','v1'],['Todos os faders','Todos os volumes foram bagunçados. Comece pelo que está mais estranho.','v'],['Lados (PAN)','Os volumes estão certos, mas os instrumentos mudaram de lado. Use fone.','p'],['Grave e agudo','Um canal ganhou ou perdeu LOW (grave) ou HIGH (agudo).','e1'],['EQ de 4 bandas','Alguns canais tiveram LOW, LOW-MID, HIGH-MID ou HIGH mexidos.','e'],['Chefão: tudo','Faders, lados e EQ, tudo bagunçado de uma vez.','t']];
+const BN=['LOW','LOW-MID','HIGH-MID','HIGH'],BD=['grave: peso, corpo, embolado','médio-grave: abafado, som de caixa','médio-agudo: presença, ataque, som que fura','agudo: brilho, ar, chiado'];
+let MX=null,mxPh=0;
+/* posição do fader (0 a 1000) e dB, parecido com o fader da Yamaha: 0 dB fica perto do topo */
+const fdb=p=>p>=750?(p-750)/25:p>=400?-20+(p-400)/17.5:p>=100?-50+(p-100)/10:p<=0?-99:-80+p*.3;
+const dbf=d=>d<=-80?0:d>=0?C.min(1000,750+d*25):d>=-20?400+(d+20)*17.5:d>=-50?100+(d+50)*10:(d+80)/.3;
+const vdb=v=>v<.0002?-99:20*C.log10(v),dbv=d=>d<=-79?0:10**(d/20);
+const fmtdb=d=>d<=-79?'-∞':(d>0?'+':'')+(C.abs(d)<10?d.toFixed(1):d.toFixed(0)).replace('.',',');
+const fmtpan=p=>{const k=C.round(p*63);return k?k<0?'L'+-k:'R'+k:'CENTRO'};
+const mxU=()=>{const a=T.tr.map((c,i)=>i).filter(i=>T.kind=='band'?i<CORE:true);return a.slice(0,8)};
+function mxMap(){const sm=S._m||{};$('mxmap').innerHTML=MXF.map(([n,d],i)=>{const s=sm[i]||0,lk=i>0&&!sm[i-1]&&!sm[i];return`<button data-m="${i}" style="--k:${CK[i]}" ${lk?'disabled':''}><b>Fase ${i+1}</b>${n}<small>${lk?'Ganhe 1 estrela na fase anterior':d}</small><span aria-label="${s} estrelas">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></button>`}).join('');$('mxsrc').textContent='Música: '+T.name+(T.kind=='song'?'. Separe a música para mixar cada instrumento.':'.')}
+function mxStart(i){
+ if(T.kind=='song'||T.kind=='live'||T.tr.length<2){$('mxsrc').textContent='Para este jogo, separe a música na aba Início ou use a Banda do site.';return}
+ mxEnd(1);mxPh=i;const U=mxU(),orig=structuredClone(T.tr),ref=structuredClone(T.tr);U.forEach(k=>Object.assign(ref[k],{v:dbv(C.round(-12+C.random()*16)/2),p:T.tr[k].p0,on:true,solo:false,ga:0,co:false,hp:false,eq:DEQ().map(b=>(b[1]=C.random()<.5?C.round((C.random()*2-1)*3):0,b))}));
+ T.tr.forEach((c,k)=>Object.assign(c,structuredClone(ref[k])));
+ const t=MXF[i][2],R_=()=>C.random(),pk=n=>sh(U).slice(0,n),mes=new Set();
+ const vol=k=>{const d=R_()<.5?-(6+R_()*10):5+R_()*4;T.tr[k].v=dbv(C.round((vdb(T.tr[k].v)+d)*2)/2);mes.add(k+'v')};
+ const pan=k=>{let p;do p=C.round((R_()*2-1)*10)/10;while(C.abs(p-T.tr[k].p0)<.45);T.tr[k].p=p;mes.add(k+'p')};
+ const eqm=(k,bs)=>{const b=bs[C.floor(R_()*bs.length)];T.tr[k].eq[b][1]+=(R_()<.5?-1:1)*(7+C.floor(R_()*4));mes.add(k+'e'+b)};
+ if(t=='v1')vol(pk(1)[0]);
+ if(t=='v')U.forEach(vol);
+ if(t=='p')pk(C.min(4,U.length)).forEach(pan);
+ if(t=='e1')eqm(pk(1)[0],[0,3]);
+ if(t=='e')pk(C.min(3,U.length)).forEach(k=>eqm(k,[0,1,2,3]));
+ if(t=='t'){pk(C.ceil(U.length*.7)).forEach(vol);pk(3).forEach(pan);pk(3).forEach(k=>eqm(k,[0,1,2,3]))}
+ bz={ref,show:false,mx:1};MX={U,mes,sel:U[0],band:0,t,fim:0,orig};
+ $('mxmap').hidden=$('mxsrc').hidden=true;$('mxplay').hidden=false;$('treino').classList.add('on');$('stage').hidden=false;
+ $('mxn').textContent=`Fase ${i+1}: ${MXF[i][0]}`;$('mxt').textContent=MXF[i][1]+' Ouça o certo quantas vezes quiser.';$('mxok').textContent='Pronto';$('mxref').hidden=false;
+ mxDraw();apply();if(!playing)start();scrollTo(0,0)}
+function mxEnd(k){if(!MX)return;T.tr.forEach((c,i)=>MX.orig[i]&&Object.assign(c,structuredClone(MX.orig[i])));if(bz?.mx){bz=null;bui()}MX=null;if(!k){$('mxmap').hidden=$('mxsrc').hidden=false;$('mxplay').hidden=true;$('treino').classList.remove('on');mxMap()}apply()}
+/* nota de cada coisa: perto do certo vale tudo; longe vale zero */
+function mxGrade(){
+ const out=[],its=[],{U,mes,t}=MX;
+ for(const k of U){const c=T.tr[k],r=bz.ref[k],n=c.n;
+  if(t!='p'&&t!='e1'&&t!='e'||mes.has(k+'v')){const e=(c.on?C.max(-60,vdb(c.v)):-60)-vdb(r.v),s=C.max(0,1-C.max(0,C.abs(e)-2)/8);its.push(s);if(s<.8)out.push(!c.on?`${n}: está desligado (ON apagado).`:`${n}: fader ${C.round(C.abs(e))} dB ${e>0?'alto':'baixo'} demais.`)}
+  if(t=='p'||t=='t'){const e=c.p-r.p,s=C.max(0,1-C.max(0,C.abs(e)-.15)/.6);if(t=='p'||mes.has(k+'p')||C.abs(e)>.3){its.push(s);if(s<.8)out.push(`${n}: PAN em ${fmtpan(c.p)}, o certo é ${fmtpan(r.p)}.`)}}
+  if(t[0]=='e'||t=='t')for(let b=0;b<4;b++){const e=c.eq[b][1]-r.eq[b][1];if(!mes.has(k+'e'+b)&&C.abs(e)<1.5)continue;const s=C.max(0,1-C.max(0,C.abs(e)-2)/8);its.push(s);if(s<.8)out.push(`${n}: ${BN[b]} com ${C.round(C.abs(e))} dB ${e>0?'a mais':'a menos'} que o certo (${BD[b].split(':')[0]}).`)}}
+ return[its.length?its.reduce((a,b)=>a+b,0)/its.length:1,out]}
+function mxDone(){
+ if(MX.fim){mxStart(mxPh);return}
+ const[g,out]=mxGrade(),pc=C.round(g*100),st=pc>=90?3:pc>=75?2:pc>=55?1:0,pts=C.round(pc*(10+mxPh*5));
+ S._m??={};S._m[mxPh]=C.max(S._m[mxPh]||0,st);const l0=niv(S._x||0);S._x=(S._x||0)+pts;save();xp();
+ react(st>0,niv(S._x)>l0?'Subiu para '+NIV[niv(S._x)][1]+'!':st==3?'Mixagem perfeita!':st?`+${pts}`:'');
+ MX.fim=1;$('mxok').textContent='Jogar de novo';$('mxref').hidden=true;bz.show=false;
+ $('mxt').innerHTML=`<b class="mxs">${'★'.repeat(st)}${'☆'.repeat(3-st)}</b> Nota ${pc} de 100, ${pts} pontos. `+(out.length?'Faltou acertar: '+out.slice(0,5).join(' '):'Tudo certo! Seu ouvido acertou cada ajuste.')+(st&&mxPh<5?' A próxima fase está liberada.':'')+' Use Ouvir o certo para comparar.';
+ $('mxref').hidden=false;mxDraw()}
+/* ---- desenho da mesa ---- */
+const mknob=(id,lb,v,dis)=>`<div class="ykn${dis?' dis':''}"><i id="${id}" tabindex="${dis?-1:0}" role="slider" aria-label="${lb}" style="--r:${v*135}deg"></i><span>${lb}</span></div>`;
+function mxDraw(){if(!MX)return;$('mxg').querySelector('.yam').classList.toggle('blind',!MX.fim&&!bz?.show);const c=T.tr[MX.sel],b=MX.band,bq=c.eq[b];
+ $('mxlcd').innerHTML=`<div class="ylt"><b>CH${MX.U.indexOf(MX.sel)+1} ${c.n.toUpperCase()}</b><span>EQ · ${BN[b]}</span></div><svg viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M0 55H300" stroke="#2c4a12" stroke-dasharray="3 4"/><path d="${mxCurve(c)}" fill="none" stroke="#14280a" stroke-width="2.5"/></svg><div class="ylv">${BN.map((n,k)=>`<span class="${k==b?'on':''}">${n}<br>G ${fmtdb(c.eq[k][1])}<br>F ${c.eq[k][0]>=1000?(c.eq[k][0]/1000).toFixed(1).replace('.',',')+'k':c.eq[k][0]}</span>`).join('')}</div><div class="ylp">PAN ${fmtpan(c.p)} · FADER ${fmtdb(vdb(c.v))} dB</div>`;
+ $('mxsel').innerHTML=`<p class="yl">SELECTED CHANNEL</p>${mknob('ykpan','PAN',c.p)}<p class="yl">EQUALIZER</p><div class="bb">${[3,2,1,0].map(k=>`<button data-b="${k}" class="${k==b?'on':''}"><i></i>${BN[k]}</button>`).join('')}</div><div class="kk">${mknob('ykq','Q',0,1)}${mknob('ykf','FREQUENCY',0,1)}${mknob('ykg','GAIN',bq[1]/18)}</div><small>Neste jogo a frequência e o Q ficam fixos. Só o GAIN mexe.</small>`;
+ $('mxch').innerHTML=MX.U.map((k,j)=>{const u=T.tr[k],d=vdb(u.v);return`<div class="st${k==MX.sel?' sel':''}" data-k="${k}"><span class="sc">${j+1}<br><b>${u.n}</b></span><i class="mt"><b id="mxm${k}"></b></i><button class="sl${k==MX.sel?' on':''}" data-a="sel"><i></i>SEL</button><button class="so${u.solo?' on':''}" data-a="solo"><i></i>SOLO</button><button class="onb${u.on?' on':''}" data-a="on"><i></i>ON</button><div class="fd" tabindex="0" role="slider" aria-label="Fader ${u.n}" aria-valuetext="${fmtdb(d)} dB"><i class="sk">${['+10','0','-10','-20','-30','-50','-∞'].map(x=>`<em>${x}</em>`).join('')}</i><b style="bottom:${dbf(d)/10}%"></b></div><span class="dv">${fmtdb(d)}</span></div>`}).join('')+`<div class="st ms"><span class="sc">ST<br><b>MASTER</b></span><i class="mt"><b id="mxmm"></b></i><div class="fd"><b style="bottom:75%"></b></div><span class="dv">0,0</span></div>`;
+ press($('mxref'),!!bz?.show);$('mxref').textContent=bz?.show?'Voltar para a minha mesa':'Ouvir o certo'}
+function mxCurve(c){let d='';for(let x=0;x<=300;x+=4){const f=20*1000**(x/300);let g=0;c.eq.forEach(([f0,gg,q],k)=>{const r=C.log2(f/f0);g+=k==0?gg/(1+(f/f0)**2):k==3?gg/(1+(f0/f)**2):gg*C.exp(-(r*r)*(q*1.6))});d+=(x?'L':'M')+x+' '+(55-g*2.6).toFixed(1)}return d}
+/* ---- mexer: faders e botões giram com arraste, roda do mouse e setas ---- */
+function mxSet(k,f){const c=T.tr[k];f(c);if(bz.show){bz.show=false}apply();mxDraw()}
+let mxDrag=null;
+$('mxch').addEventListener('pointerdown',e=>{if(!MX)return;const s=e.target.closest('.st');if(!s||s.classList.contains('ms'))return;const k=+s.dataset.k,a=e.target.closest('button')?.dataset.a;
+ if(a){if(a=='sel')MX.sel=k;else mxSet(k,c=>c[a]=!c[a]);mxDraw();return}
+ const fd=e.target.closest('.fd');if(!fd)return;MX.sel=k;e.preventDefault();const r=fd.getBoundingClientRect(),mv=ev=>{const p=C.max(0,C.min(1000,(r.bottom-8-ev.clientY)/(r.height-16)*1000));T.tr[k].v=dbv(C.round(fdb(p)*2)/2);bz.show=false;apply();mxDraw()};mv(e);mxDrag=mv;addEventListener('pointermove',mv);addEventListener('pointerup',()=>{removeEventListener('pointermove',mv);mxDrag=null},{once:true})});
+$('mxch').addEventListener('keydown',e=>{const s=e.target.closest('.fd');if(!s||!MX)return;const k=+s.parentNode.dataset.k,st={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(!st)return;e.preventDefault();MX.sel=k;mxSet(k,c=>c.v=dbv(C.max(-60,C.min(10,C.round(vdb(c.v))+st))));document.querySelector(`#mxch [data-k="${k}"] .fd`).focus()});
+const kturn=(id,d)=>{const c=T.tr[MX.sel];if(id=='ykpan')c.p=C.max(-1,C.min(1,C.round((c.p+d*.05)*20)/20));if(id=='ykg'){const q=c.eq[MX.band];q[1]=C.max(-18,C.min(18,C.round(q[1]+d*.5)))}bz.show=false;apply();mxDraw();$(id)?.focus()};
+$('mxsel').addEventListener('pointerdown',e=>{if(!MX)return;const b=e.target.closest('[data-b]');if(b){MX.band=+b.dataset.b;mxDraw();return}const kn=e.target.closest('.ykn:not(.dis) i');if(!kn)return;e.preventDefault();let y=e.clientY;const mv=ev=>{const d=(y-ev.clientY)/6;if(C.abs(d)>=1){kturn(kn.id,C.trunc(d));y=ev.clientY}};addEventListener('pointermove',mv);addEventListener('pointerup',()=>removeEventListener('pointermove',mv),{once:true})});
+$('mxsel').addEventListener('wheel',e=>{const kn=e.target.closest('.ykn:not(.dis) i');if(!kn||!MX)return;e.preventDefault();kturn(kn.id,e.deltaY<0?1:-1)},{passive:false});
+$('mxsel').addEventListener('keydown',e=>{const kn=e.target.closest('.ykn:not(.dis) i'),d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(kn&&d&&MX){e.preventDefault();kturn(kn.id,d)}});
+$('mxsel').addEventListener('dblclick',e=>{const kn=e.target.closest('.ykn:not(.dis) i');if(!kn||!MX)return;const c=T.tr[MX.sel];if(kn.id=='ykpan')c.p=0;else c.eq[MX.band][1]=0;apply();mxDraw()});
+$('mxmap').onclick=e=>{const b=e.target.closest('button');if(b)mxStart(+b.dataset.m)};
+$('mxref').onclick=()=>{if(!bz?.mx)return;bz.show=!bz.show;apply();mxDraw();if(!playing)start()};
+$('mxok').onclick=()=>MX&&mxDone();$('mxquit').onclick=()=>mxEnd();
+/* medidores dos canais */
+const mxb=new Float32Array(1024);setInterval(()=>{if(!MX||!ctx||tab!='testes'||tsub!='m')return;let all=0;for(const k of MX.U){const el=$('mxm'+k);if(!el)continue;let p=0;if(playing){N.ch[k].m.getFloatTimeDomainData(mxb);for(const x of mxb)p=C.max(p,C.abs(x))}const d=20*C.log10(p+1e-6);all=C.max(all,p);el.style.height=C.max(0,C.min(100,(d+48)/48*100))+'%';el.className=d>-3?'x':d>-12?'y':''}const m=$('mxmm');if(m){const d=20*C.log10(all+1e-6);m.style.height=C.max(0,C.min(100,(d+48)/48*100))+'%'}},70);
+/* usado só pelos testes automáticos */
+window.__mxt=f=>f(MX,bz,T,apply,mxDraw);
+
 function cards(){const sm=S._s||{};return K.map(([k,n],i)=>{const s=sm[k+(k=='inst'?0:lvl)]||0,no=k=='inst'&&T.tr.length<2;return`<button data-k="${k}" style="--k:${CK[i]}" ${no?'disabled':''}><svg viewBox="0 0 104 76">${ICO[k]}</svg>${n}${no?'<small>Separe a música primeiro</small>':`<span aria-label="${s} estrelas">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>`}</button>`}).join('')}
 
 
@@ -1270,9 +1371,9 @@ const medOff=()=>{noise=false;if(W){medSet();noiseUi()}};mui();gpaint();
 
 /* sub-abas das aulas e dos testes */
 let asub='l',tsub='o';
-const subs=()=>{document.querySelectorAll('[data-as]').forEach(b=>press(b,b.dataset.as==asub));document.querySelectorAll('[data-ts]').forEach(b=>press(b,b.dataset.ts==tsub));$('au').hidden=asub!='l';$('gin_').hidden=asub!='g';$('ouv').hidden=tsub!='o';$('stage').hidden=tsub=='o'&&$('game').hidden;$('kn').hidden=tsub=='o'};
+const subs=()=>{document.querySelectorAll('[data-as]').forEach(b=>press(b,b.dataset.as==asub));document.querySelectorAll('[data-ts]').forEach(b=>press(b,b.dataset.ts==tsub));$('au').hidden=asub!='l';$('gin_').hidden=asub!='g';$('ouv').hidden=tsub!='o';$('stage').hidden=tsub=='o'&&$('game').hidden;$('kn').hidden=tsub=='o'||tsub=='m';$('mxg').hidden=tsub!='m';if(tsub=='m')mxMap();else mxEnd(1)};
 document.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{asub=b.dataset.as;if(demo||held)noDemo();subs()});
-document.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{leave();tsub=b.dataset.ts;subs();if(tsub!='o')kstart(tsub=='p')});
+document.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{leave();tsub=b.dataset.ts;subs();if(tsub=='c'||tsub=='p')kstart(tsub=='p')});
 
 /* perguntas */
 const AREA={'Do zero':'Ligação','Cabos e conexões':'Cabos','Microfones':'Microfones','A mesa passo a passo':'Mesa','Mesa digital':'Mesa','Fones e auxiliares':'Fones','Caixas e PA':'Caixas e PA','No dia a dia':'Ligação','Medir e alinhar':'Medição'};
@@ -1308,7 +1409,7 @@ const TB=[['inicio','Início'],['aulas','Aulas'],['equalizador','Equalizador'],[
 $('tabs').innerHTML=TB.map(([k,n])=>`<a href="#${k}" data-t="${k}">${n}</a>`).join('');
 function show(){document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!=tab);document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.t==tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40})}
 let booted=false;
-function route(){const h=location.hash.slice(1),t=TB.some(x=>x[0]==h)?h:'inicio';if(t==tab&&booted)return;booted=true;if(tab=='testes')leave();if(tab=='aulas'&&(demo||held))noDemo();const w=tab;tab=t;if(w=='medir'||t=='medir')medOff();show();scrollTo(0,0);if(t=='inicio')home();apply()}
+function route(){const h=location.hash.slice(1),t=TB.some(x=>x[0]==h)?h:'inicio';if(t==tab&&booted)return;booted=true;if(tab=='testes'){leave();mxEnd()}if(tab=='aulas'&&(demo||held))noDemo();const w=tab;tab=t;if(w=='medir'||t=='medir')medOff();show();scrollTo(0,0);if(t=='inicio')home();apply()}
 const go=t=>{location.hash=t};addEventListener('hashchange',route);
 
 $('now').textContent=T.name;channels();drop();menus();boom();crowd();xp();cur=next();lesson(cur);gload(0);subs();kstart(false);home();route();
