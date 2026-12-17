@@ -426,13 +426,14 @@ let can6=false,has6=false,ort6=null,ses6=null;
  if(!self.crossOriginIsolated){await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;if(!sessionStorage.iso&&!song&&!playing){sessionStorage.iso=1;location.reload()}return}
  can6=true;await caches.delete('demucs6');has6=!!await(await caches.open('demucs6b')).match(D6)}catch(e){}drop()})();
 async function load6(j){
- if(ses6)return;ort6??=await import(ORT+'ort.wasm.min.mjs').catch(()=>{throw Error('net')});Object.assign(ort6.env.wasm,{wasmPaths:ORT,proxy:true,numThreads:C.max(1,C.min(8,(navigator.hardwareConcurrency||4)-1))});
+ if(ses6)return;ort6??=await import(ORT+'ort.wasm.min.mjs').catch(()=>{throw Error('net')});Object.assign(ort6.env.wasm,{wasmPaths:ORT,proxy:true,numThreads:C.max(1,C.min(8,(navigator.hardwareConcurrency||4)-2))});
  let ca=null,bl=null;try{ca=await caches.open('demucs6b');bl=await(await ca.match(D6))?.blob()}catch(e){}
  if(!bl){const r=await fetch(D6).catch(()=>{throw Error('net')});if(!r.ok)throw Error('net');const rd=r.body.getReader(),p=[];let g=0;for(;;){const{done,value}=await rd.read().catch(()=>{throw Error('net')});if(done)break;if(j.stop){rd.cancel();throw Error('stop')}p.push(value);g+=value.length;prog(g/D6N/1e6*.35,`Baixando o separador de 6 partes, só desta vez: ${C.round(g/1e6)} de ${C.round(D6N)} MB`)}bl=new Blob(p);try{await ca.put(D6,new Response(bl));has6=true}catch(e){}}
- if(j.stop)throw Error('stop');prog(.35,'Preparando o separador…');ses6=await ort6.InferenceSession.create(new Uint8Array(await bl.arrayBuffer()),{executionProviders:['wasm']});
+ if(j.stop)throw Error('stop');prog(.35,'Preparando o separador…');/* com a otimização ligada, este modelo estoura a memória ao abrir */
+ ses6=await ort6.InferenceSession.create(new Uint8Array(await bl.arrayBuffer()),{executionProviders:['wasm'],graphOptimizationLevel:'disabled'});
 }
 async function split6(buf,secs,j){
- const n=C.min(buf.length,C.floor(secs*SR)),L=buf.getChannelData(0),R=buf.getChannelData(buf.numberOfChannels>1?1:0),H=85995,ST=SEG-H;let m=0,v=0;for(let i=0;i<n;i++)m+=(L[i]+R[i])/2;m/=n;for(let i=0;i<n;i++)v+=((L[i]+R[i])/2-m)**2;v=C.sqrt(v/n)+1e-8;
+ const n=C.min(buf.length,C.floor(secs*SR)),L=buf.getChannelData(0),R=buf.getChannelData(buf.numberOfChannels>1?1:0),H=34398,ST=SEG-H;let m=0,v=0;for(let i=0;i<n;i++)m+=(L[i]+R[i])/2;m/=n;for(let i=0;i<n;i++)v+=((L[i]+R[i])/2-m)**2;v=C.sqrt(v/n)+1e-8;
  /* ordem do modelo: bateria, baixo, outros, voz, guitarra, piano */
  const MAP=[3,0,1,4,5,2],out=MAP.map(()=>new AudioBuffer({length:n,sampleRate:SR,numberOfChannels:2})),O=out.map(b=>[b.getChannelData(0),b.getChannelData(1)]),W=new Float32Array(n),w=new Float32Array(SEG),k6=C.max(1,C.ceil((n-H)/ST)),t0=performance.now();let t1=0;
  for(let i=0;i<SEG;i++)w[i]=C.min(1,(i+1)/H,(SEG-i)/H);
