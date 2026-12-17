@@ -271,8 +271,8 @@ function init(){
  N.lim=ctx.createDynamicsCompressor();N.lim.threshold.value=-4;N.lim.ratio.value=20;N.lim.knee.value=0;N.lim.attack.value=.002;N.vol=G(0);
  N.sys=[31,63,125,250,500,1000,2000,4000,8000,16000].map(f=>F('peaking',f,1.4));N.meas=G();N.micm=G(0);N.micm.connect(N.meas);
  {const f=[0,1,2,3].map(()=>F('peaking',1000,1)),d=ctx.createDelay(.2),cv=ctx.createConvolver(),b=ctx.createBuffer(1,1.3*SR,SR),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(C.random()*2-1)*C.exp(-i/SR*6.2);cv.buffer=b;
- N.room={f,d,dry:G(),wet:G(0),m:G(0)};const s=N.sys[9],rv=G(.22),sm=G();s.connect(N.room.dry);N.room.dry.connect(N.vol);line(s,...f,d,sm);line(d,cv,rv,sm);line(sm,N.room.wet,N.vol);line(sm,N.room.m,N.meas);N.vol.connect(ctx.destination)}
- line(N.in,...N.f,N.x,N.cmp,N.dry,N.comp,N.mix,N.up,N.pan,N.an,N.lim,...N.sys);line(N.cmp,sh,N.wetD,N.comp);
+ N.room={f,d,dry:G(),wet:G(0),m:G(0)};const s=N.sys[9],rv=G(.22),sm=G();s.connect(N.room.dry);N.room.s=s;N.room.dry.connect(N.vol);line(...f,d,sm);line(d,cv,rv,sm);line(sm,N.room.wet,N.vol);line(sm,N.room.m,N.meas);N.vol.connect(ctx.destination)}
+ line(N.in,...N.f,N.x,N.cmp,N.dry,N.comp,N.mix,N.up,N.pan,N.an,N.lim,...N.sys);N.sh=sh;line(sh,N.wetD,N.comp);
  const ir=(s,d)=>{const b=ctx.createBuffer(2,s*SR,SR);for(let c=0;c<2;c++){const x=b.getChannelData(c);for(let i=0;i<x.length;i++)x[i]=(C.random()*2-1)*(1-i/x.length)**d}return b};
  const conv=(s,d)=>{const c=ctx.createConvolver();c.buffer=ir(s,d);return c};
  /* quatro efeitos: usados pelas aulas e testes (w) e pelo auxiliar 2 da mesa (a) */
@@ -282,7 +282,7 @@ function init(){
   else if(k==2){const d=ctx.createDelay(2),f=G(.42);d.delayTime.value=BT*.75;line(hp,d,o);line(d,f,d)}
   else{for(const[b,r]of[[.018,.7],[.027,1.1]]){const d=ctx.createDelay(.1),l=ctx.createOscillator(),m=G(.0035);d.delayTime.value=b;l.frequency.value=r;line(l,m);m.connect(d.delayTime);l.start();line(hp,d,o)}}
   return{i,o}};
- for(let k=0;k<4;k++){const u=mk(k),g=G(0);N.lesIn.connect(u.i);line(u.o,g,N.comp);N.w.push(g);const y=mk(k),s=G(0),r=G();N.fxIn.connect(s);s.connect(y.i);line(y.o,r,N.in);N.a.push(s);(N.ar??=[]).push(r)}
+ for(let k=0;k<4;k++){const u=mk(k),g=G(0);line(u.o,g,N.comp);N.w.push(g);(N.wi??=[]).push(u.i);const y=mk(k),s=G(0),r=G();N.fxIn.connect(s);s.connect(y.i);line(y.o,r,N.in);N.a.push(s);(N.ar??=[]).push(r)}
  N.main=N.comp;N.a1=G(0);line(N.a1,N.mix);
  const os=(f,to)=>{const o=ctx.createOscillator(),g=G(0);o.frequency.value=f;o.connect(g);g.connect(to);o.start();return{o,g}};
  N.tone=os(440,N.an);N.howl=os(2500,N.in);
@@ -292,7 +292,10 @@ function init(){
   c.cl.curve=clip;c.m.fftSize=2048;c.cm.threshold.value=0;c.cm.ratio.value=1;c.cm.knee.value=6;
   line(c.ga,c.cl,c.hp,...c.e,c.cm,c.gt,c.g,c.p,N.in);c.ga.connect(c.m);line(c.gt,c.a1,N.a1);line(c.g,c.a2,N.fxIn);return c});
 }
-const set=(p,v)=>p.setTargetAtTime(v,ctx.currentTime,.02),db=x=>10**(x/20);
+/* só mexe no que mudou: cada ajuste a mais faz o navegador recalcular o filtro a cada amostra e o som pode travar */
+const set=(p,v)=>{if((p._v??p.value)===v||C.abs((p._v??p.value)-v)<1e-7){p._v=v;return}p._v=v;p.setTargetAtTime(v,ctx.currentTime,.02)},
+/* liga o efeito pesado só quando ele é usado */
+liga=(a,b,on)=>{if(!!b._on==!!on)return;b._on=!!on;clearTimeout(b._t);if(on)a.connect(b);else b._t=setTimeout(()=>{try{a.disconnect(b)}catch(e){}},200)},db=x=>10**(x/20);
 const qfx=()=>q&&(side=='B'||!AB(q.kind))?q.fx||{}:{};
 function apply(){
  if(!ctx)return;const D=!q&&demo,alt=q&&side=='B',fx=q?qfx():D?D.fx||{}:{};
@@ -303,7 +306,7 @@ function apply(){
  /* filtro das aulas */
  if(N.xo!==fx.x){const x=fx.x,f=N.x;N.xo=x;f.frequency.cancelScheduledValues(0);f.gain.cancelScheduledValues(0);const t=ctx.currentTime;f.type=x?x.type:'peaking';f.Q.setValueAtTime(x?x.q:1,t);f.gain.setValueAtTime(x?.g||0,t);f.frequency.setValueAtTime(x?x.f:1000,t);if(x?.to)f.frequency.exponentialRampToValueAtTime(x.to,t+12)}
  const cp=fx.cmp||0;set(N.cmp.threshold,[0,-20,-46][cp]);set(N.cmp.ratio,[1,3,20][cp]);
- set(N.w[0].gain,fx.rv||0);set(N.w[1].gain,0);set(N.w[2].gain,fx.dl||0);set(N.w[3].gain,fx.ch||0);set(N.dry.gain,fx.ds?0:1);set(N.wetD.gain,fx.ds?1:0);
+ [fx.rv,0,fx.dl,fx.ch].forEach((v,k)=>liga(N.lesIn,N.wi[k],v));liga(N.cmp,N.sh,fx.ds);set(N.w[0].gain,fx.rv||0);set(N.w[1].gain,0);set(N.w[2].gain,fx.dl||0);set(N.w[3].gain,fx.ch||0);set(N.dry.gain,fx.ds?0:1);set(N.wetD.gain,fx.ds?1:0);
  set(N.tone.g.gain,fx.tone?fx.tone<150?.3:fx.tone<500?.18:fx.tone<3000?.1:.07:0);if(fx.tone)N.tone.o.frequency.setValueAtTime(fx.tone,ctx.currentTime);
  set(N.howl.g.gain,fx.howl?.22:0);set(N.hiss.gain,fx.hiss?.05:0);
  const fo=!q&&!D&&tab=='mesa'&&view=='fones',listen=D?D.a1?1:0:fo?1:0,neu=q||D,full=T.kind=='band'&&(!neu||D.v&&Object.keys(D.v).some(k=>k>=CORE)||D.a1);
@@ -393,6 +396,7 @@ async function split(buf,secs,j){
  const out=NET.map(()=>new AudioBuffer({length:n,sampleRate:SR,numberOfChannels:2})),O=out.map(b=>[b.getChannelData(0),b.getChannelData(1)]);
  const F=512,chunks=C.ceil((n+FN)/HOP/F),re=Array.from({length:F},()=>new Float32Array(FN)),im=Array.from({length:F},()=>new Float32Array(FN)),A=new Float32Array(FN),Z=new Float32Array(FN),mk=new Float32Array(FN/2+1),mr=new Float32Array(FN/2+1),T0=performance.now();let T1=0;
  for(let c=0;c<chunks;c++){
+  const zz=await calm(j);if(j.stop)throw Error('stop');if(T1)T1+=zz;
   const X=new Float32Array(F*1024*2);
   for(let f=0;f<F;f++){const a=re[f],b=im[f],s=(c*F+f)*HOP-FN;
    for(let i=0;i<FN;i++){const k=s+i,ok=k>=0&&k<n;a[i]=ok?L[k]*win[i]:0;b[i]=ok?R[k]*win[i]:0}fft(a,b);
@@ -421,12 +425,14 @@ async function split(buf,secs,j){
 /* seis partes: HTDemucs 6s (Meta) em ONNX, no processador, com vários núcleos. Baixa uma vez e fica guardado no navegador.
    Vários núcleos só funcionam com a página isolada (COOP e COEP), que o sw.js liga na primeira visita. */
 const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',D6='https://huggingface.co/StemSplitio/htdemucs-6s-onnx/resolve/49df9b6989cf2150840ea65b0bef77a2e471b678/htdemucs_6s_fp16weights.onnx',D6N=136.4,SEG=343980;
+/* durante uma partida a separação espera, para o som não travar. Devolve quanto tempo ficou parada */
+const calm=async j=>{const a=performance.now();while(q&&!j.stop){$('pt').textContent=$('mst0').textContent='Separação em pausa enquanto você joga.';await new Promise(r=>setTimeout(r,300))}return performance.now()-a};
 let can6=false,has6=false,ort6=null,ses6=null;
 (async()=>{try{if(window.claude?.use||location.protocol=='file:'||matchMedia('(pointer:coarse)').matches||(navigator.deviceMemory||8)<8)return;
  if(!self.crossOriginIsolated){await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;if(!sessionStorage.iso&&!song&&!playing){sessionStorage.iso=1;location.reload()}return}
  can6=true;await caches.delete('demucs6');has6=!!await(await caches.open('demucs6b')).match(D6)}catch(e){}drop()})();
 async function load6(j){
- if(ses6)return;ort6??=await import(ORT+'ort.wasm.min.mjs').catch(()=>{throw Error('net')});Object.assign(ort6.env.wasm,{wasmPaths:ORT,proxy:true,numThreads:C.max(1,C.min(8,(navigator.hardwareConcurrency||4)-2))});
+ if(ses6)return;ort6??=await import(ORT+'ort.wasm.min.mjs').catch(()=>{throw Error('net')});Object.assign(ort6.env.wasm,{wasmPaths:ORT,proxy:true,numThreads:C.max(1,C.min(4,(navigator.hardwareConcurrency||4)-1))});
  let ca=null,bl=null;try{ca=await caches.open('demucs6b');bl=await(await ca.match(D6))?.blob()}catch(e){}
  if(!bl){const r=await fetch(D6).catch(()=>{throw Error('net')});if(!r.ok)throw Error('net');const rd=r.body.getReader(),p=[];let g=0;for(;;){const{done,value}=await rd.read().catch(()=>{throw Error('net')});if(done)break;if(j.stop){rd.cancel();throw Error('stop')}p.push(value);g+=value.length;prog(g/D6N/1e6*.35,`Baixando o separador de 6 partes, só desta vez: ${C.round(g/1e6)} de ${C.round(D6N)} MB`)}bl=new Blob(p);try{await ca.put(D6,new Response(bl));has6=true}catch(e){}}
  if(j.stop)throw Error('stop');prog(.35,'Preparando o separador…');/* com a otimização ligada, este modelo estoura a memória ao abrir */
@@ -438,6 +444,7 @@ async function split6(buf,secs,j){
  const MAP=[3,0,1,4,5,2],out=MAP.map(()=>new AudioBuffer({length:n,sampleRate:SR,numberOfChannels:2})),O=out.map(b=>[b.getChannelData(0),b.getChannelData(1)]),W=new Float32Array(n),w=new Float32Array(SEG),k6=C.max(1,C.ceil((n-H)/ST)),t0=performance.now();let t1=0;
  for(let i=0;i<SEG;i++)w[i]=C.min(1,(i+1)/H,(SEG-i)/H);
  for(let c=0;c<k6;c++){
+  const z=await calm(j);if(j.stop)throw Error('stop');if(t1)t1+=z;
   const s=c*ST,x=new Float32Array(2*SEG);for(let i=0;i<SEG&&s+i<n;i++){x[i]=(L[s+i]-m)/v;x[SEG+i]=(R[s+i]-m)/v}
   const t=new ort6.Tensor('float32',x,[1,2,SEG]),r=await ses6.run({[ses6.inputNames[0]]:t}),y=r[ses6.outputNames[0]],d=y.data;if(j.stop)throw Error('stop');
   const e=C.min(SEG,n-s);for(let q=0;q<6;q++)for(let ch=0;ch<2;ch++){const o=O[q][ch],b=(MAP[q]*2+ch)*SEG;for(let i=0;i<e;i++)o[s+i]+=d[b+i]*w[i]}for(let i=0;i<e;i++)W[s+i]+=w[i];
@@ -1176,7 +1183,7 @@ function medInit(){init();if(W)return;const g=(v=1)=>{const x=ctx.createGain();x
  const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(W.pk);W.pk.connect(N.pan);s.start();newRoom();medSet()}
 function newRoom(){const R=N.room.f;R.forEach(f=>{f.type='peaking';f.gain.value=0});const b=sh([0,1,2,3]);const z=[[90+C.random()*90,6+C.random()*4,1],[250+C.random()*250,5+C.random()*4,1.2],[1200+C.random()*1500,(C.random()<.5?-1:1)*(4+C.random()*4),1.4],[4500+C.random()*4000,-(4+C.random()*5),.9]];z.forEach(([f,g,q],i)=>{R[i].frequency.value=f;R[i].gain.value=g;R[i].Q.value=q});simd=C.round(8+C.random()*38);N.room.d.delayTime.value=simd/1000;W.z=z;mclr()}
 function mclr(){avg=G_=sg=null;leq=[0,0];lmax=0}
-function medSet(){if(!W)return;const on=tab=='medir';set(W.pk.gain,on&&noise?.9:0);geq.forEach((v,i)=>set(N.sys[i].gain,on&&!W.by?v:0));set(N.micm.gain,on&&!sim?1:0);const s=on&&sim?1:0;set(N.room.wet.gain,s);set(N.room.dry.gain,1-s);set(N.room.m.gain,s)}
+function medSet(){if(!W)return;const on=tab=='medir';set(W.pk.gain,on&&noise?.9:0);geq.forEach((v,i)=>set(N.sys[i].gain,on&&!W.by?v:0));set(N.micm.gain,on&&!sim?1:0);const s=on&&sim?1:0;liga(N.room.s,N.room.f[0],s);set(N.room.wet.gain,s);set(N.room.dry.gain,1-s);set(N.room.m.gain,s)}
 const seg_=(buf,n,d=0)=>{const o=new Float32Array(n),e=W.w-n-d;for(let i=0;i<n;i++)o[i]=buf[e+i&RN-1];return o};
 const fx_=f=>C.log(f/20)/C.log(1000),xf=p=>20*1000**p;
 function mtick(){
@@ -1298,7 +1305,7 @@ function draw(){
   g.fillStyle=playing&&!hide?'#ff7d5e':'#2c6a6e';g.fillRect(i*bw+1,h-v*h*.95,bw-2,v*h*.95)}
  if(hide){g.fillStyle='#f3f8f0';g.font='600 17px Barlow,sans-serif';g.textAlign='center';g.fillText('Gráfico escondido durante o teste. Use só o ouvido.',w/2,h/2,w-20)}
 }
-function loop(t){if(t-last>(slow?300:30)){last=t;draw();if(playing&&!sk)$('seek').value=pos()/dur()*1000}requestAnimationFrame(loop)}
+function loop(t){if(t-last>(slow?300:30)){last=t;if(tab=='equalizador')draw();if(playing&&!sk)$('seek').value=pos()/dur()*1000}requestAnimationFrame(loop)}
 let sk=false;$('seek').addEventListener('pointerdown',()=>sk=true);addEventListener('pointerup',()=>setTimeout(()=>sk=false));
 requestAnimationFrame(loop);
 }
