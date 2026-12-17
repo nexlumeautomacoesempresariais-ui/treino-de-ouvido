@@ -122,6 +122,7 @@ main{min-height:calc(100vh - 140px)}
 .fw{position:relative;display:grid;justify-items:center;padding-bottom:22px}.fw output{position:absolute;bottom:0;font:600 13px/18px Barlow,sans-serif;color:#bfe0d6;white-space:nowrap}.fw>.lv{position:absolute;left:4px;top:6px;bottom:28px;width:7px;background:#0a0f11;border-radius:4px;overflow:hidden}.fw>.lv i{position:absolute;bottom:0;left:0;right:0;height:0;background:#5fd39a}
 .fdr{position:relative;width:46px;height:210px;touch-action:none;cursor:grab;background:repeating-linear-gradient(#0000 0 19px,#56666c 19px 20px) center/30px 100% no-repeat}.fdr::before{content:"";position:absolute;left:21px;top:4px;bottom:4px;width:4px;background:#05090a;border-radius:2px}.fdr::after{content:"";position:absolute;left:5px;right:5px;height:34px;bottom:calc(var(--p)*(100% - 34px));border-radius:5px;background:linear-gradient(#f4f7f6 0 42%,#1a2023 42% 58%,#c4cfcd 58%);box-shadow:0 4px 6px #000a}
 [data-c]:focus-visible{outline:3px solid #fff;outline-offset:3px}#stg g{cursor:pointer;outline:none}#stg .bg{fill:#0b1a1d}#stg .on .bg,#stg g:focus-visible .bg{fill:#55491b}#stg text{font:600 16px Barlow,sans-serif;fill:#fff}
+#msep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--bg);border-radius:14px;padding:14px 18px;margin-bottom:12px;font-weight:600}#msep i{grid-column:1/-1;height:10px;background:var(--pan);border-radius:5px;overflow:hidden}#msep b{display:block;height:100%;width:0;background:var(--hot)}
 #bz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 0}#bz h3{flex-basis:100%;margin:0}#bt{flex-basis:100%;margin:0;font-weight:600;min-height:1.5em}
 #mgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}#mgal button{display:grid;justify-items:center;gap:6px;border:0;background:var(--bg);border-radius:12px;padding:12px 6px;font:600 15px/1.15 Barlow,sans-serif;align-content:space-between}#mgal svg{height:96px}#mgal [aria-pressed=true]{background:#f3f8f0;color:#0b383d}
 #mdet{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:24px;background:#f3f8f0;color:#0b383d;border-radius:16px;padding:20px;margin-bottom:14px;align-items:center}#mdet .mg svg{height:230px;width:100%}#mdet .big{font-size:18px;font-weight:600}#mdet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}#mdet dt{font-weight:600}#mdet dd{margin:0}#mdet button,#mdet select{border-color:#0b383d}.pl_{display:grid;justify-items:center;text-align:center}.pl_ svg{width:130px}.pl_ small{font-size:14px}
@@ -133,7 +134,7 @@ main{min-height:calc(100vh - 140px)}
 </style>
 <section class="band" data-tab="mesa" id="mesa" style="background:var(--pan)"><div class="in"><div class="mtop"><h2 id="mt_">Mesa digital</h2><div class="seg"><button data-w="mesa">Mesa</button><button data-w="fones">Fones</button><button data-w="mics">Microfones</button></div></div>
 <p id="mh" role="status">Suba e desça os volumes. Toque em EQ para mexer no grave, no médio e no agudo do canal.</p>
-<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button id="mfull" aria-pressed="false">Mesa completa</button></div><div id="con"><div id="scr"></div><div id="side"></div><div id="low"><div id="lay"></div><div id="bank"></div><div id="mst"></div></div></div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button id="mfull" aria-pressed="false">Mesa completa</button></div><div id="msep" hidden><span id="mst0" role="status"></span><button id="msg0" class="hot">Separar agora</button><i><b id="mpb"></b></i></div><div id="con"><div id="scr"></div><div id="side"></div><div id="low"><div id="lay"></div><div id="bank"></div><div id="mst"></div></div></div>
 <div class="card" id="qcw"><h3>Ouça o que cada parte faz</h3><div class="row" id="qc"></div><p id="qt" role="status" class="soft">Toque e compare.</p></div>
 <div id="bz"><h3>Treino: bagunçar e consertar</h3><button id="bgo" class="hot">Bagunçar a mesa</button><div class="seg" id="bvl"></div><button id="bref" hidden>Ouvir como era</button><button id="bck" hidden>Conferir</button><button id="bx" hidden>Sair do treino</button><p id="bt" role="status"></p></div>
 <dialog id="qd" aria-labelledby="qn"><div id="qt_"><button id="qp_" aria-label="Canal anterior">‹</button><div><span id="qnum"></span><h3 id="qn"></h3></div><button id="qn_" aria-label="Próximo canal">›</button><button id="qx">Fechar</button></div>
@@ -344,12 +345,12 @@ function drop(msg){
  $('dd').textContent=msg||(b?DD:T.kind=='multi'?'Multipista aberta. Vá para a Mesa montar os volumes e bagunçar para treinar.':s?'Música separada. Abra a aba Mesa para mexer em cada parte, ou vá para os Testes.':'Pronta para tocar e equalizar. Separe para ouvir a voz e cada grupo de instrumentos sozinho.');
  $('sepAll').hidden=$('sep1').hidden=b||!!job||(s&&!T.cut);$('sep1').hidden||=s||song&&song.duration<=62;
  $('fname').textContent=b?'Escolher arquivo':'Abrir outra música';$('back').hidden=b||!!job;
- $('dl').hidden=$('dlk').hidden=T.kind!='stems'||!dls;$('prog').hidden=!job;
+ $('dl').hidden=$('dlk').hidden=T.kind!='stems'||!dls;$('prog').hidden=!job;sepBar();
 }
 async function open(f){
  if(!f)return;if(job)job.stop=true;init();ctx.resume();$('dd').textContent='Abrindo…';
  try{const a=await ctx.decodeAudioData(await f.arrayBuffer());song=a;demo=held=null;go('inicio');playing||(playing=false);
-  use({kind:'song',name:f.name.replace(/\.[^.]+$/,''),tr:[trk('Música','')],bufs:[a]});if(!playing)start()}
+  use({kind:'song',name:f.name.replace(/\.[^.]+$/,''),tr:[trk('Música','')],bufs:[a]});if(!playing)start();autoSep()}
  catch(x){drop('Não consegui abrir esse arquivo. Tente um MP3 ou WAV.')}
 }
 $('file').onchange=e=>{openAll(e.target.files);e.target.value=''};
@@ -362,7 +363,7 @@ $('back').onclick=()=>useBand();
 /* separação: redes do Spleeter em TensorFlow.js, com pesos de 8 bits */
 const NET=['vocals','drums','bass','other'],SH=[["c0",[5,5,2,16]],["cb0",[16]],["c1",[5,5,16,32]],["cb1",[32]],["c2",[5,5,32,64]],["cb2",[64]],["c3",[5,5,64,128]],["cb3",[128]],["c4",[5,5,128,256]],["cb4",[256]],["c5",[5,5,256,512]],["cb5",[512]],["c6",[4,4,1,2]],["cb6",[2]],["d0",[5,5,256,512]],["db0",[256]],["d1",[5,5,128,512]],["db1",[128]],["d2",[5,5,64,256]],["db2",[64]],["d3",[5,5,32,128]],["db3",[32]],["d4",[5,5,16,64]],["db4",[16]],["d5",[5,5,1,32]],["db5",[1]],["s0",[16]],["o0",[16]],["s1",[32]],["o1",[32]],["s2",[64]],["o2",[64]],["s3",[128]],["o3",[128]],["s4",[256]],["o4",[256]],["s5",[512]],["o5",[512]],["s6",[256]],["o6",[256]],["s7",[128]],["o7",[128]],["s8",[64]],["o8",[64]],["s9",[32]],["o9",[32]],["s10",[16]],["o10",[16]],["s11",[1]],["o11",[1]]];
 let model=null;const tick=()=>new Promise(r=>setTimeout(r));
-const prog=(p,t)=>{$('pb').style.width=p*100+'%';$('pt').textContent=t};
+const prog=(p,t)=>{$('mpb').style.width=p*100+'%';$('mst0').textContent=t;$('pb').style.width=p*100+'%';$('pt').textContent=t};
 async function load(j){
  if(!window.tf?.findBackendFactory?.('webgl'))for(const f of['core','webgl'])await new Promise((ok,no)=>{const s=document.createElement('script');const em=$('emb-'+f);if(em){s.textContent=em.textContent;document.head.append(s);return ok()}s.src='modelo/tf-'+f+'.js';s.onload=ok;s.onerror=()=>no(Error('net'));document.head.append(s)});
  if(!await tf.setBackend('webgl').catch(()=>false))throw Error('gl');await tf.ready();
@@ -422,10 +423,12 @@ async function run(secs){
  if(job||!song)return;const j=job={},s=song,nm=T.name;drop();prog(0,'Preparando o separador…');
  try{await load(j);const cut=s.duration>secs+.5,b=await split(s,secs,j);job=null;
   const en=b.map(x=>{const d=x.getChannelData(0),e=x.getChannelData(1),r=[];for(let t=0;t<x.duration;t++){let v=0;for(let i=t*SR;i<C.min(d.length,(t+1)*SR);i+=7)v+=d[i]**2+e[i]**2;r.push(v)}return r});
-  const o=pos();demo=held=null;use({kind:'stems',name:nm,tr:STEMS(),bufs:b,en,cut},o<b[0].duration?o:0)}
+  const o=pos();demo=held=null;use({kind:'stems',name:nm,tr:STEMS(),bufs:b,en,cut},o<b[0].duration?o:0);if(tab=='inicio')go('mesa');tip('Música separada: voz, bateria, baixo e outros, cada um no seu canal.')}
  catch(x){console.warn(x);job=null;drop(ERR[x.message]||'A separação parou por falta de memória ou de placa de vídeo. Feche outras abas e tente só o primeiro minuto.')}
 }
-$('sepAll').onclick=()=>run(480);$('sep1').onclick=()=>run(60);$('cancel').onclick=()=>{if(job){job.stop=true;$('pt').textContent='Cancelando…'}};
+async function autoSep(){const s=song;if(navigator.connection?.saveData)return;while(job)await new Promise(r=>setTimeout(r,100));if(song==s&&T.kind=='song')run(matchMedia('(pointer:coarse)').matches?60:480)}
+function sepBar(){const on=T.kind=='song'&&!!song&&view=='mesa';$('msep').hidden=!on;$('msg0').hidden=!!job;$('mpb').parentNode.hidden=!job;if(on&&!job)$('mst0').textContent='Esta música ainda está inteira em um canal só.'}
+$('msg0').onclick=()=>run(480);$('sepAll').onclick=()=>run(480);$('sep1').onclick=()=>run(60);$('cancel').onclick=()=>{if(job){job.stop=true;$('pt').textContent='Cancelando…'}};
 
 /* ZIP com WAV de 16 bits */
 const CT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
@@ -683,7 +686,7 @@ function screen(){
  if(page=='fx')h=`<div class="fxs">${[['Reverb de sala','Curto. Voz e caixa.'],['Reverb de igreja','Longo. Use pouco.'],['Delay','Eco no tempo da banda.'],['Chorus','Um som vira vários.']].map(([n,t],k)=>`<button data-fx="${k}" aria-pressed="${fxt==k}"><b>${n}</b>${t}</button>`).join('')}</div><div class="ks" style="margin-top:14px">${knob('er')}${knob('a2')}</div>`;
  if(page=='cena'){const k=Object.keys(S._c??={});h=`<div class="fxs">${['Zerada','Louvor calmo','Banda cheia','Voz e violão'].map((n,i)=>`<button data-cn="${i}"><b>${n}</b>Pronta</button>`).join('')}${k.map((n,i)=>`<button data-cs="${i}"><b>${esc(n)}</b>Sua cena</button>`).join('')}</div><form id="cnf" class="row" style="margin-top:14px"><input type="text" id="cnn" maxlength="24" placeholder="Nome da cena" aria-label="Nome da cena"><button>Salvar a mesa agora</button></form>`}
  s.innerHTML=tabs+`<div class="pc">${h}</div>`}
-function desk(){setMics();$('con').classList.toggle('simp',!full&&view=='mesa');$('mfull').hidden=view!='mesa';press($('mfull'),full);if(!slot(sel))sel=0;document.querySelectorAll('[data-w]').forEach(b=>press(b,b.dataset.w==view));$('mt_').textContent={mesa:'Mesa digital',fones:'Fones dos músicos',mics:'Microfones'}[view];$('con').hidden=view=='mics';$('mcs').hidden=view!='mics';$('qcw').hidden=$('bz').hidden=view!='mesa';if(view=='mics')micPage();else{screen();sidep();bank()}paint()}
+function desk(){setMics();$('con').classList.toggle('simp',!full&&view=='mesa');$('mfull').hidden=view!='mesa';press($('mfull'),full);if(!slot(sel))sel=0;document.querySelectorAll('[data-w]').forEach(b=>press(b,b.dataset.w==view));$('mt_').textContent={mesa:'Mesa digital',fones:'Fones dos músicos',mics:'Microfones'}[view];$('con').hidden=view=='mics';$('mcs').hidden=view!='mics';$('qcw').hidden=$('bz').hidden=view!='mesa';sepBar();if(view=='mics')micPage();else{screen();sidep();bank()}paint()}
 const RC={Voz:[100,1,400,-3,3500,2],Bumbo:[0,0,350,-5,4000,3],Caixa:[80,0,500,-3,4000,2],Chimbal:[300,3,500,-4,9000,1],Baixo:[0,0,300,-3,1000,2],Teclado:[80,0,400,-3,4000,1],Guitarra:[90,0,400,-2,3000,2],'Violão':[100,0,200,-4,4500,2],'Órgão':[100,0,350,-3,4000,0],Coral:[150,0,400,-3,4000,2],Pratos:[300,3,600,-3,9000,1],'Meia-lua':[300,3,600,-3,8000,1]};
 /* ponto de partida: corte de grave, um médio e um agudo, para caber nos três controles */
 function recipe(c){const R=RC[c.n.replace(/ \d+$/,'')]||(/voz|mic/i.test(c.n)?RC.Voz:[0,0,300,-2,4000,1]);c.eq=DEQ();c.hp=R[0]>0;if(c.hp)c.hf=R[0];c.eq[1]=[R[2],R[3],1];c.eq[3]=[R[4],R[5],.8]}
