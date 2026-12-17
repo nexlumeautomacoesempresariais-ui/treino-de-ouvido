@@ -158,7 +158,7 @@ main{min-height:calc(100vh - 140px)}
 @media(max-width:800px){#mgrid{grid-template-columns:minmax(0,1fr)}#mrd{grid-template-columns:repeat(2,minmax(0,1fr))}#geq output{font-size:13px}#geq label{font-size:13px}}
 </style>
 <section class="band" data-tab="medir"><div class="in"><div class="mtop"><h2>Medir o som</h2><div class="seg"><button id="msim">Sala de treino</button><button id="mreal">Meu microfone</button></div></div>
-<div class="row"><div class="seg" id="mvs"></div><button id="mno" class="hot">Ruído rosa</button><button id="msv">Guardar curva</button><button id="mrt">Medir eco da sala</button><button id="mroom" hidden>Outra sala</button></div>
+<div class="row"><div class="seg" id="mvs"></div><button id="mno" class="hot">Ruído rosa</button><button id="gauto" class="hot">EQ automático</button><select id="galvo" aria-label="Som que o EQ automático procura"><option value="0">Som plano</option><option value="1">Som de show (mais grave)</option></select><button id="msv">Guardar curva</button><button id="mrt">Medir eco da sala</button><button id="mroom" hidden>Outra sala</button></div>
 <p id="mtx" role="status">Sala de treino: uma sala com defeitos escondidos. Ligue o ruído rosa e abra Transferência.</p>
 <div id="mgrid"><div><canvas id="mcan" role="img" aria-label="Gráfico da medição"></canvas>
 <div id="mtf" hidden><div class="row" style="margin-top:14px"><h3 style="margin:0 auto 0 0">Equalizador da caixa</h3><button id="mdly">Achar atraso</button><button id="gau">Sugerir</button><button id="gby" aria-pressed="false">Sem equalizador</button><button id="gz">Zerar</button></div><div id="geq"></div><ol id="mst_"></ol></div></div>
@@ -1244,6 +1244,26 @@ $('geq').oninput=e=>{const i=+e.target.id.slice(2);medInit();geq[i]=+e.target.va
 $('gz').onclick=()=>{geq.fill(0);gpaint();medSet()};
 $('gby').onclick=()=>{medInit();W.by=!W.by;press($('gby'),W.by);medSet()};
 $('gau').onclick=()=>{if(!G_||G_.n<8)return tipm('Primeiro ligue o ruído, ache o atraso e espere a curva firmar.');const m=tfm();geq=GB.map((f,i)=>{let s=0,n=0;for(let k=-2;k<=2;k++){const t=tfAt(f*2**(k/5));if(t&&t[1]>.4){s+=t[0];n++}}return n?C.max(-12,C.min(6,C.round(geq[i]-(s/n-m)*.85))):geq[i]});gpaint();medSet();G_=null;tipm('Sugestão aplicada. Espere a curva firmar e acerte o resto à mão, ouvindo.')};
+/* EQ automático (nas pontas, 31 e 63 Hz, 8 e 16 kHz, só corta: subir ali gasta potência e a caixa não acompanha). Faz sozinho os passos (ruído, atraso, medir) e acerta o equalizador em 3 rodadas, só cortando muito e subindo pouco */
+let ag=0;
+const alvo=f=>$('galvo').value=='1'?(f<1000?3*C.log2(1000/f)/5:-3*C.log2(f/1000)/4):0;
+function geqStep(k){const m=tfm();let ok=0;geq=GB.map((f,i)=>{let s=0,n=0;for(let j=-2;j<=2;j++){const t=tfAt(f*2**(j/5));if(t&&t[1]>.4){s+=t[0];n++}}if(!n)return geq[i];ok++;return C.max(-12,C.min(f<100||f>5000?0:3,C.round(geq[i]-(s/n-m-alvo(f))*k)))});gpaint();medSet();return ok}
+$('gauto').onclick=async()=>{
+ const me=++ag,wt=t=>new Promise(r=>setTimeout(r,t)),vivo=()=>me==ag&&tab=='medir',b=$('gauto');
+ medInit();ctx.resume();if(!sim&&!mst)return tipm('Ligue o microfone em Meu microfone, ou use a Sala de treino.');
+ if(playing)stop();apply();b.disabled=true;md='tf';noise=true;geq.fill(0);gpaint();W.by=false;press($('gby'),false);medSet();mui();
+ const fim=t=>{b.disabled=false;if(me==ag){noise=false;medSet();mui()}if(t)tipm(t)};
+ tipm(sim?'EQ automático: tocando ruído rosa na sala de treino…':'EQ automático: deixe a sala em silêncio. Tocando ruído rosa…');await wt(2200);if(!vivo())return fim();
+ delay();if(!(dly>0))return fim('Não consegui medir. Aumente o volume do ruído e confira se o microfone ouve a caixa.');
+ let d0=null,d1=null;
+ for(let p=0;p<4;p++){G_=null;const t=performance.now();
+  while((!G_||G_.n<14)&&performance.now()-t<10000){await wt(200);if(!vivo())return fim()}
+  if(!G_||G_.n<8)return fim('A medição ficou fraca. Aumente o volume do ruído e tente de novo.');
+  const dv=tfdev();if(p==0)d0=dv;d1=dv;if(p==3)break;
+  tipm(`EQ automático: medindo e corrigindo (rodada ${p+1} de 3)…`);geqStep(p?.55:.85)}
+ const mud=GB.map((f,i)=>[f,geq[i]]).filter(x=>x[1]).sort((a,b)=>C.abs(b[1])-C.abs(a[1])).slice(0,4).map(([f,v])=>`${v>0?'subi':'cortei'} ${C.abs(v)} dB em ${hz(f)}`).join(', ');
+ const dd=d0!=null&&d1!=null?` A curva ficou ${C.max(0,C.round((1-d1/C.max(d0,.01))*100))}% mais reta.`:'';
+ fim(mud?`Pronto: ${mud}.${dd} Agora toque uma música e compare com Sem equalizador. Quem decide no final é o seu ouvido.`:'A sala já estava boa. Não precisei mexer.');steps_()};
 $('msv').onclick=()=>{if(!avg)return;const m=md=='tf'?tfm():0;tr_=tr_.filter(t=>t.m!=md).concat({m:md,d:[...Array(120)].map((_,i)=>md=='tf'?(t=>t&&t[1]>.25?t[0]-m:null)(tfAt(xf((i+.5)/120))):10*C.log10(band_(avg,C.floor(i/2)/60,(C.floor(i/2)+1)/60)+1e-12))});tipm('Curva guardada em amarelo. Mude algo e compare.')};
 $('mcf').onsubmit=e=>{e.preventDefault();const v=+$('mcv_').value;if(!avg||!(v>30&&v<130))return tipm('Ligue o microfone e digite o que o decibelímetro marca, entre 30 e 130.');cal=v-10*C.log10(slw+1e-12);S._cal=cal;save();leq=[0,0];tipm('Calibrado. Vale enquanto o ganho do microfone não mudar.')};
 const medOff=()=>{noise=false;if(W){medSet();noiseUi()}};mui();gpaint();
