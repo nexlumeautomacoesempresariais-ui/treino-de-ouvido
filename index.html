@@ -160,7 +160,7 @@ main{min-height:calc(100vh - 140px)}
 #gcard{background:#072a2e;border-radius:14px;padding:16px 18px;margin:12px 0 8px}#gcard h3{margin:0 0 10px;color:#ffd35c}#gcard h4{margin:14px 0 6px}.gsc{overflow-x:auto}
 .gtb{border-collapse:collapse;width:100%;font-size:15px}.gtb th,.gtb td{padding:7px 8px;border-bottom:1px solid #1f5157;text-align:left;white-space:nowrap}.geq tr:first-child th{color:#9fc4bb;font-weight:600;font-size:13px}
 .gtb tr.mud{background:#ffd35c22}.gtb tr.mud th{color:#ffd35c}.gtb small{display:block;font-size:11px;color:#ffd35c}.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gn{margin:8px 0;font-size:15px}.gs{font-size:14px;margin:12px 0 0}
-#gst{min-height:1.4em;font-weight:600}#gpt ol{padding-left:22px}#gpt li{margin:6px 0}@media(max-width:800px){.g2{grid-template-columns:1fr}.gtb th,.gtb td{padding:6px 3px;font-size:13px}.geq th:first-child{font-size:12px}#gcard{padding:12px 10px}}
+#gcard .gms{display:flex;gap:16px;align-items:center}.gkn{width:100px;height:100px;flex:none}#gcard .gms td{white-space:normal}#gst{min-height:1.4em;font-weight:600}#gpt ol{padding-left:22px}#gpt li{margin:6px 0}@media(max-width:800px){.g2{grid-template-columns:1fr}.gtb th,.gtb td{padding:6px 3px;font-size:13px}.geq th:first-child{font-size:12px}#gcard{padding:12px 10px}}
 @media(max-width:800px){#mgrid{grid-template-columns:minmax(0,1fr)}#mrd{grid-template-columns:repeat(2,minmax(0,1fr))}#geq output{font-size:13px}#geq label{font-size:13px}}
 </style>
 <section class="band" data-tab="medir"><div class="in"><div class="mtop"><h2>Medir o som</h2><div class="seg"><button id="msim">Sala de treino</button><button id="mreal">Meu microfone</button></div></div>
@@ -1426,12 +1426,26 @@ const GPR={
  emb:['Som embolado',['Corta grave em todos os canais, menos bumbo e baixo.','Teclado e violão: grave -3.','Volume geral um pouco mais baixo costuma soar mais limpo.']],
  some:['Voz sumindo na banda',['Abaixe um pouco a banda antes de subir a voz.','Na voz: MÉD-AGUDO 3 kHz +2.','Ouça de fora da cabine: atrás do vidro o som engana.']],
  fad:['Fader não muda o som (01V96)',['Veja o LAYER aceso embaixo à esquerda. Em REMOTE, os faders não mexem nos canais.','Aperte 1-16 (ou 17-32 para os canais de cima).']]};
+// na mesa 01V96: [PAD 20dB, faixa do GAIN 0=-16 (pouco) a 1=-60 (muito), dica]
+const GPAD={n:'Desligado (não aperte)',s:'Ligado (aperte)'};
+const GM={vh:['n',.55,.8,'Microfone de voz pede bastante ganho.'],vm:['n',.55,.8,'Microfone de voz pede bastante ganho.'],vc:['n',.5,.75,'Quem canta forte precisa de um pouco menos que na fala.'],
+ sf:['n',.35,.6,'Receptor com saída MIC: PAD desligado. Se sai em LINE e o PEAK acende mesmo com pouco ganho, ligue o PAD. Suba o volume no receptor e deixe o GAIN da mesa mais baixo: menos chiado.'],
+ vi:['n',.35,.6,'Violão ligado direto (cabo ou DI).'],te:['s',0,.3,'Teclado tem sinal forte: com o PAD ligado, GAIN quase todo para o lado do −16.'],gu:['n',.4,.65,'Microfone no amplificador da guitarra.'],
+ bx:['n',.3,.55,'Baixo pela DI ou saída do amplificador.'],bu:['n',.2,.45,'Bumbo é forte: pouco ganho. Se o PEAK acender com o GAIN no mínimo, ligue o PAD.'],cx:['n',.2,.45,'Caixa é forte: pouco ganho. Se o PEAK acender com o GAIN no mínimo, ligue o PAD.'],
+ pr:['n',.45,.7,'Microfone condensador precisa do +48V (phantom) ligado.']};
+const GMX={ms:'Fader do STEREO (o último à direita) na marca 0. O volume geral se controla nos amplificadores ou caixas, e o master fica no 0.',sb:'No AUX do sub: envie só baixo e bumbo, em POST. Master do AUX na marca 0 e dose o sub pelo envio de cada canal.'};
+function gknob(lo,hi){const A=p=>(-135+p*270)*C.PI/180,P=(p,r)=>[60+r*C.sin(A(p)),60-r*C.cos(A(p))],[x0,y0]=P(lo,46),[x1,y1]=P(hi,46),big=(hi-lo)*270>180?1:0,[mx,my]=P((lo+hi)/2,30);
+ let t='';for(let i=0;i<=10;i++){const[a,b]=P(i/10,40),[c,d]=P(i/10,48);t+=`<path d="M${a} ${b}L${c} ${d}" stroke="#9fc4bb" stroke-width="2"/>`}
+ return`<svg viewBox="0 0 120 120" class="gkn" role="img" aria-label="Posição do GAIN"><path d="M${x0} ${y0}A46 46 0 ${big} 1 ${x1} ${y1}" stroke="#ffd35c" stroke-width="9" fill="none" stroke-linecap="round"/>${t}<circle cx="60" cy="60" r="27" fill="#1f5157"/><path d="M60 60L${mx} ${my}" stroke="#f3f8f0" stroke-width="5" stroke-linecap="round"/><text x="14" y="116" fill="#9fc4bb" font-size="13">−16</text><text x="84" y="116" fill="#9fc4bb" font-size="13">−60</text></svg>`}
+function gmesa(){if(GMX[gk])return`<h4>Na mesa (01V96)</h4><p class="gn">${GMX[gk]}</p>`;const m=GM[gk];if(!m)return'';const pos=(m[1]+m[2])/2,txt=pos<.25?'quase todo para o −16 (pouco ganho)':pos<.45?'um pouco antes do meio':pos<.6?'perto do meio':'entre o meio e o −60 (bastante ganho)';
+ return`<h4>Na mesa (01V96)</h4><div class="gms">${gknob(m[1],m[2])}<table class="gtb"><tr><th>PAD 20dB</th><td>${GPAD[m[0]]}</td></tr><tr><th>GAIN</th><td>${txt}</td></tr><tr><th>Fader</th><td>Perto da marca 0</td></tr></table></div>
+ <p class="gn">${m[3]}</p><p class="gn">A faixa amarela é só o ponto de partida. O certo é: a pessoa toca ou fala forte, o medidor bate no amarelo e a luz PEAK (vermelha) não acende. Girar para a direita (−60) dá mais ganho. Depois do culto começar, não mexa mais no GAIN: ajuste pelo fader.</p>`}
 let gk='vh',gres=null;const ghist=[];
 const gfmt=(v,u)=>v==null?'—':(v>0?'+':v<0?'−':'')+(C.abs(v)%1?C.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:1}):C.abs(v))+u;
 function gband(b,i,mud){const[f,w,v,q]=b,cut=f=='cg'||f=='ca';return`<tr class="${mud?'mud':''}"><th>${GT[i]}${mud?'<small>da análise</small>':''}</th><td>${i==1||i==2?'Sino':GF[f]}</td><td>${hz(w)}</td><td>${cut?'—':gfmt(v||0,' dB')}</td><td>${cut||f=='sh'?'—':'Q '+String(q).replace('.',',')}</td></tr>`}
 function gcard(){const p=GP[gk],B=p[1].map(b=>[...b]),mud=[0,0,0,0];if(gres&&gres.k==gk)gres.f.forEach(x=>{B[x.t]=x.b;mud[x.t]=1});
  const cp=p[2],gt=p[3],tab=(r)=>`<table class="gtb">${r.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
- $('gcard').innerHTML=`<h3>${p[0]}</h3><div class="gsc"><table class="gtb geq"><tr><th>Aba</th><th>Formato</th><th>Onde</th><th>Volume</th><th>Largura</th></tr>${B.map((b,i)=>gband(b,i,mud[i])).join('')}</table></div>
+ $('gcard').innerHTML=`<h3>${p[0]}</h3>${gmesa()}<h4>Equalização (EQ)</h4><div class="gsc"><table class="gtb geq"><tr><th>Aba</th><th>Formato</th><th>Onde</th><th>Volume</th><th>Largura</th></tr>${B.map((b,i)=>gband(b,i,mud[i])).join('')}</table></div>
  <div class="g2"><div><h4>Compressor</h4>${cp?tab([['Aperta a partir de',cp[0]+' dB'],['Força',cp[1]+':1'],['Compensação',gfmt(cp[2],' dB')],['Ataque',cp[3]+' ms'],['Soltura',cp[4]+' ms']]):'<p>Desligado</p>'}</div><div><h4>Gate</h4>${gt?tab([['Abre com',gt[0]+' dB'],['Corta',gt[1]+' dB'],['Fecha em',gt[2]+' ms']]):'<p>Desligado</p>'}</div></div>
  ${(gres&&gres.k==gk?gres.n:[]).concat(p[4]).map(t=>`<p class="gn">${t}</p>`).join('')}<p class="soft gs">Volume com sinal de menos (−) corta; sem sinal, aumenta. Na tela do programa, corte é um buraquinho para baixo na linha azul.</p>`}
 const g6=f=>{const a=fx_(f/1.0595),b=fx_(f*1.0595);return 10*C.log10(band_(avg,a,b)+1e-14)+3.4},gr=f=>f<1000?C.round(f/10)*10:C.round(f/100)*100;
