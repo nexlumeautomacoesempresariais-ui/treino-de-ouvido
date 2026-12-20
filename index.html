@@ -155,6 +155,12 @@ main{min-height:calc(100vh - 140px)}
 #mrd{display:grid;gap:16px;align-content:start}#mrd div{font-size:15px}#mrd b{display:block;font:700 30px/1.05 "Barlow Semi Condensed",sans-serif}#mdb{font-size:64px!important}#mdb.y{color:#ffd35c}#mdb.x{color:#ff7d5e}
 #geq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:10px 0}#geq label{display:grid;justify-items:center;font-weight:600;font-size:15px}#geq input{writing-mode:vertical-lr;direction:rtl;height:130px;width:100%;margin:4px 0}#geq output{font-size:14px;color:var(--soft)}
 #mst_{padding-left:22px;margin:0}#mst_ li{margin:4px 0}#mst_ .ok{opacity:.55;text-decoration:line-through}#mcf{display:grid;gap:6px;font-size:15px}#mcf span{display:flex;gap:6px}#mcf input{width:80px}
+#guia{margin-top:40px;border-top:1px solid #1f5157;padding-top:26px}#guia h2{margin:0 0 6px}.gwrap{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.gwrap button{font-size:15px;padding:8px 12px}
+.gstep{display:flex;gap:10px;align-items:center;margin:20px 0 10px;font-weight:600}.gstep b{background:var(--acc,#ff7d5e);color:#072a2e;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+#gcard{background:#072a2e;border-radius:14px;padding:16px 18px;margin:12px 0 8px}#gcard h3{margin:0 0 10px;color:#ffd35c}#gcard h4{margin:14px 0 6px}.gsc{overflow-x:auto}
+.gtb{border-collapse:collapse;width:100%;font-size:15px}.gtb th,.gtb td{padding:7px 8px;border-bottom:1px solid #1f5157;text-align:left;white-space:nowrap}.geq tr:first-child th{color:#9fc4bb;font-weight:600;font-size:13px}
+.gtb tr.mud{background:#ffd35c22}.gtb tr.mud th{color:#ffd35c}.gtb small{display:block;font-size:11px;color:#ffd35c}.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gn{margin:8px 0;font-size:15px}.gs{font-size:14px;margin:12px 0 0}
+#gst{min-height:1.4em;font-weight:600}#gpt ol{padding-left:22px}#gpt li{margin:6px 0}@media(max-width:800px){.g2{grid-template-columns:1fr}.gtb th,.gtb td{padding:6px 3px;font-size:13px}.geq th:first-child{font-size:12px}#gcard{padding:12px 10px}}
 @media(max-width:800px){#mgrid{grid-template-columns:minmax(0,1fr)}#mrd{grid-template-columns:repeat(2,minmax(0,1fr))}#geq output{font-size:13px}#geq label{font-size:13px}}
 </style>
 <section class="band" data-tab="medir"><div class="in"><div class="mtop"><h2>Medir o som</h2><div class="seg"><button id="msim">Sala de treino</button><button id="mreal">Meu microfone</button></div></div>
@@ -162,7 +168,11 @@ main{min-height:calc(100vh - 140px)}
 <p id="mtx" role="status">Sala de treino: uma sala com defeitos escondidos. Ligue o ruído rosa e abra Transferência.</p>
 <div id="mgrid"><div><canvas id="mcan" role="img" aria-label="Gráfico da medição"></canvas>
 <div id="mtf" hidden><div class="row" style="margin-top:14px"><h3 style="margin:0 auto 0 0">Equalizador da caixa</h3><button id="mdly">Achar atraso</button><button id="gau">Sugerir</button><button id="gby" aria-pressed="false">Sem equalizador</button><button id="gz">Zerar</button></div><div id="geq"></div><ol id="mst_"></ol></div></div>
-<div id="mrd"><div><b id="mdb">–</b><span id="mdu">dBA</span></div><div><b id="mpk">–</b><span id="mpl_">Maior pico</span></div><div><b id="mle">–</b>Média (Leq)</div><div><b id="mdl">–</b>Atraso</div><form id="mcf"><label for="mcv_">Calibrar com decibelímetro</label><span><input id="mcv_" type="text" inputmode="decimal" placeholder="85"><button>Usar</button></span></form></div></div></div></section>
+<div id="mrd"><div><b id="mdb">–</b><span id="mdu">dBA</span></div><div><b id="mpk">–</b><span id="mpl_">Maior pico</span></div><div><b id="mle">–</b>Média (Leq)</div><div><b id="mdl">–</b>Atraso</div><form id="mcf"><label for="mcv_">Calibrar com decibelímetro</label><span><input id="mcv_" type="text" inputmode="decimal" placeholder="85"><button>Usar</button></span></form></div></div><div id="guia"><h2>Guia de ajuste</h2><p class="soft">Escolha o que você está ajustando. Aparece a receita com os nomes do programa da mesa: Formato, Onde, Volume e Largura de cada aba, Compressor e Gate.</p>
+<div class="gstep"><b>1</b><span>O que está tocando ou o canal que você quer ajustar</span></div><div id="gch" class="gwrap"></div>
+<div class="gstep"><b>2</b><span>Com o microfone ligado (“Meu microfone”), meça de fora da cabine</span></div><div class="row"><button id="gan" class="hot">Analisar e dizer o que arrumar</button></div><p id="gst" role="status"></p>
+<div id="gcard"></div>
+<div class="gstep"><b>3</b><span>Problema na hora? Toque no que está acontecendo</span></div><div id="gpb" class="gwrap"></div><div id="gpt"></div></div></div></section>
 
 <style>#treino{background:radial-gradient(120% 80% at 50% 0,#4b2a86,#25124a 60%,#180b33);color:#fff;min-height:calc(100vh - 130px)}#treino button{border-color:#8d6bd1}#treino button[aria-pressed=true]{background:#ffd35c;border-color:#ffd35c;color:#2a1650}
 #treino .hot{background:var(--hot);border-color:var(--hot);color:var(--dark)}.gtop{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-bottom:18px}
@@ -1178,6 +1188,15 @@ M.push(['Medir e alinhar',[
 {t:'RTA e transferência',p:['RTA mostra o que o microfone ouve. Ele não sabe o que é da música e o que é da sala.','A transferência compara o que saiu da mesa com o que chegou. A diferença é o que a caixa e a sala fizeram. É com ela que se alinha o sistema.'],b:[],q:['Qual separa a sala da música?',['RTA','Espectrograma','Transferência'],2,'Ela compara dois sinais.']},
 {t:'Atraso, coerência e fase',p:['Atraso: o som leva cerca de 3 milissegundos para andar 1 metro. O programa precisa descontar isso antes de comparar.','Coerência: vai de 0 a 1. Alta, pode confiar. Baixa, é eco ou barulho, e não se mexe no equalizador ali.','Fase: mostra se as caixas empurram juntas. Sub e caixa fora de fase se cancelam.'],b:[],q:['Coerência baixa em uma faixa quer dizer:',['Suba essa faixa','A medida ali não é confiável','Está perfeito'],1,'Primeiro melhore a medida.']},
 {t:'Alinhar o som da igreja',p:['1. Igreja em silêncio, mesa reta, ruído rosa em volume médio. 2. Uma caixa por vez. 3. Ache o atraso. 4. Corte as sobras largas, até uns 6 dB. 5. Repita em três lugares. 6. Toque uma música conhecida e acerte de ouvido.','Ligação: um canal da interface recebe a mesa (referência) e o outro, o microfone de medição. Neste site, a referência é o próprio som que ele toca.','Treine antes na aba Medir, na sala de treino.'],b:[],q:['Um buraco fundo e estreito na curva você:',['Enche com 12 dB','Ignora a caixa','Deixa, porque costuma ser reflexão da sala'],2,'Equalizador não enche cancelamento, só gasta potência.']}]]);
+M.push(['Ao vivo na igreja',[
+{t:'Antes do culto',p:['Faders e master embaixo. Ligue primeiro a mesa, depois as caixas. Para desligar, o contrário.','Ganho um canal por vez, com SOLO: cada músico toca forte e você gira o GAIN até o medidor bater no amarelo nos picos. Nunca em OVER.','Teclado ou caixa muito alto mesmo com o GAIN no mínimo: ligue o PAD. Corta grave em tudo, menos bumbo e baixo.'],b:[],q:['Até onde vai o medidor no ganho?',['Sempre no vermelho','Amarelo nos picos','O mais baixo possível'],1,'Amarelo nos picos deixa espaço e não distorce.']},
+{t:'Camadas da 01V96',p:['Os botões LAYER escolhem o que os faders controlam: 1-16, 17-32, MASTER ou REMOTE.','Se o fader não muda o som, olhe qual LAYER está aceso. Em REMOTE, os faders não mexem nos canais dos microfones.','Para o EQ de um canal: SEL do canal, depois os botões verdes à direita da tela (HIGH, HIGH-MID, LOW-MID, LOW) com GAIN, FREQUENCY e Q.'],b:[],q:['O fader não muda nada e o LAYER aceso é REMOTE. O que fazer?',['Subir o master','Apertar 1-16','Trocar o cabo'],1,'Em 1-16 os faders voltam a controlar os canais.']},
+{t:'Mandar baixo e bumbo para o sub',p:['Na maioria das igrejas, o sub recebe uma saída AUX. Veja em PATCH > OUT PATCH qual AUX sai pela saída do sub.','Em FADER MODE, aperte esse AUX. Agora os faders dizem quanto de cada canal vai para o sub: suba só baixo e bumbo. Volte com HOME.','Use envio POST, para o sub acompanhar o fader. No AUX do sub, corte o agudo em 100 Hz.'],b:[],q:['Quais canais vão para o sub?',['Todos','Vozes e teclado','Baixo e bumbo'],2,'Sub é só para o grave.']},
+{t:'Medir do lugar certo',p:['Abra o site no Chrome do celular, aba Medir, toque em “Meu microfone” e permita. Dentro do WhatsApp ou de outro app, o microfone não funciona. Computador sem microfone mostra −120.','Saia da cabine. Atrás do vidro você mede e ouve a cabine, não o que o povo ouve. Fique no meio das cadeiras e depois no fundo, celular na altura do peito.','O microfone do celular quase não capta grave: confira o grave no ouvido. O ruído rosa é só para a sala vazia.'],b:[],q:['De onde medir durante o culto?',['De dentro da cabine','Do meio das cadeiras, fora da cabine','Colado na caixa'],1,'É onde as pessoas ouvem.']},
+{t:'Ler o gráfico',p:['O gráfico nunca fica reto: ele muda com a música. O que importa é não ter uma barra sozinha muito acima das vizinhas.','Barra fina e isolada, uns 10 dB acima das outras: ressonância ou começo de apito. Corte com Q estreito no canal daquele microfone.','Morro largo de 300 a 900 Hz: som abafado. Se o mesmo pico aparece em vozes diferentes (no culto de 20/12 foi 450 Hz), é a sala: corte uma vez só no master STEREO.'],b:[],q:['O pico de 450 Hz aparece no pastor, na pastora e no cantor. Onde corrigir?',['Em cada microfone','Uma vez só no master','No sub'],1,'Se aparece em todos, a culpa é da sala ou das caixas.']},
+{t:'Ler a curva do EQ',p:['A linha azul mostra o que o EQ faz. Subindo é aumentar aquela faixa. Descendo é cortar.','No slider de Volume, o meio é 0. Para a esquerda corta, para a direita aumenta. Corte precisa mostrar o sinal de menos: −3,0 dB. Se aparece só 3,0, está aumentando.','Dica: clique na bolinha e use as setas ← → do teclado. Largura (Q) alta pega um ponto estreito. Q baixo pega uma faixa larga.'],b:[],q:['O Volume do AGUDO mostra 6,0 dB e a linha faz um morrinho para cima. O que está acontecendo?',['Está cortando 6 dB','Está aumentando 6 dB','Está desligado'],1,'Sem o sinal de menos, aumenta.']},
+{t:'Voz de pregação',p:['Homem: corta grave 100 Hz, −2 em 300 Hz, +2 em 3 kHz, −3 em 6 kHz com Q 4 se o “S” chiar. Mulher: corta grave 150 Hz, −3 em 900 Hz se soar fanha, brilho suave +2 em 5 kHz.','Compressor para igualar o falar baixo e o falar forte: aperta a partir de −25 dB, força 3:1, ataque 15 ms, soltura 150 ms, compensação +2.','Gate pode picotar o fim das palavras. Se usar, deixe leve: abre com −55 dB, corta −10 dB, fecha em 300 ms. Ou desligue.'],b:[],q:['A voz do pastor está picotando no fim das palavras. Culpado provável?',['O gate','O corta grave','O fader'],0,'Gate forte fecha antes da palavra acabar.']},
+{t:'Chiado no sem fio',p:['Primeiro descubra de onde vem: desligue (ON) um canal por vez até o chiado parar. Canal sem uso fica desligado.','No sem fio: pilha nova (causa número 1), volume do receptor mais alto e GAIN da mesa mais baixo, antenas em pé, receptor longe de metal.','O EQ só disfarça: AGUDO nunca positivo, Sino em 5 a 6 kHz com −3 dB ou Corta agudo em 10 kHz. Compensação do compressor em 0.'],b:[],q:['Qual a causa mais comum de chiado no sem fio?',['Pilha fraca','Fader alto demais','Corta grave ligado'],0,'Troque a pilha antes de mexer no EQ.']}]]);
 
 const ALL=M.flatMap(([m,l],a)=>l.map((x,b)=>({...x,m,id:(x.m0||m)+'/'+x.t})));let cur=0;
 const next=()=>{const i=ALL.findIndex(x=>!S._l[x.id]);return i<0?0:i};
@@ -1225,7 +1244,7 @@ function micSet(){
 $('mk').oninput=e=>{const j=e.target.dataset.x;if(j==null)return;X[MK[j][0]]=+e.target.value;$('mt').textContent=MK[j][6];micSet()};
 $('mk').ondblclick=e=>{const j=e.target.dataset.x;if(j!=null){X[MK[j][0]]=MK[j][4];micSet()}};
 $('mpr').onclick=e=>{const k=e.target.dataset.p;if(!k)return;const g=X.ga,v=X.v;MK.forEach(m=>X[m[0]]=m[4]);Object.assign(X,MP[k]);X.ga=g;X.v=v;$('mt').textContent=k=='Zerar'?'Tudo no zero, menos ganho e volume.':k+': é um ponto de partida. Ajuste para a sua voz.';micSet()};
-const MERR={NotAllowedError:'O navegador não liberou o microfone. Se você está no site dentro do Claude, ele é sempre bloqueado: abra o arquivo treino-de-ouvido-2.html no Chrome. Se já está no arquivo, clique no ícone ao lado do endereço e permita o microfone.',NotFoundError:'Não achei nenhum microfone. Confira o cabo ou o Bluetooth e tente de novo.',NotReadableError:'Outro programa está usando o microfone. Feche o Zoom, o Meet ou o gravador e tente de novo.'};
+const MERR={NotAllowedError:'O navegador não liberou o microfone. Se você está no site dentro do Claude, ele é sempre bloqueado: abra o arquivo treino-de-ouvido-2.html no Chrome. Se já está no arquivo, clique no ícone ao lado do endereço e permita o microfone.',NotFoundError:'Não achei nenhum microfone. No computador, ligue um fone com microfone. No celular, abra o site direto no Chrome, não dentro do WhatsApp ou de outro app. Se tiver fone Bluetooth conectado, desconecte e tente de novo.',NotReadableError:'Outro programa está usando o microfone. Feche o Zoom, o Meet ou o gravador e tente de novo.'};
 async function micOn(id){
  micInit();try{
   if(!navigator.mediaDevices?.getUserMedia)throw{name:'NotAllowedError'};const cl=$('mcl').checked;
@@ -1377,6 +1396,75 @@ $('gauto').onclick=async()=>{
 $('msv').onclick=()=>{if(!avg)return;const m=md=='tf'?tfm():0;tr_=tr_.filter(t=>t.m!=md).concat({m:md,d:[...Array(120)].map((_,i)=>md=='tf'?(t=>t&&t[1]>.25?t[0]-m:null)(tfAt(xf((i+.5)/120))):10*C.log10(band_(avg,C.floor(i/2)/60,(C.floor(i/2)+1)/60)+1e-12))});tipm('Curva guardada em amarelo. Mude algo e compare.')};
 $('mcf').onsubmit=e=>{e.preventDefault();const v=+$('mcv_').value;if(!avg||!(v>30&&v<130))return tipm('Ligue o microfone e digite o que o decibelímetro marca, entre 30 e 130.');cal=v-10*C.log10(slw+1e-12);S._cal=cal;save();leq=[0,0];tipm('Calibrado. Vale enquanto o ganho do microfone não mudar.')};
 const medOff=()=>{noise=false;if(W){medSet();noiseUi()}};mui();gpaint();
+{/* guia de ajuste: receitas por canal, análise do Medir e problemas comuns */
+const GT=['GRAVE','MÉD-GRAVE','MÉD-AGUDO','AGUDO'];
+// banda: [formato, onde(Hz), volume(dB), largura(Q)]  · formato: cg=Corta grave, sh=Suave (shelf), si=Sino, ca=Corta agudo, z=zerado
+const GF={cg:'Corta grave',sh:'Suave (shelf)',si:'Sino',ca:'Corta agudo',z:'Sino'};
+const GZ=f=>['z',f,0,1];
+// compressor: [aperta a partir de, força, compensação, ataque, soltura] · gate: [abre com, corta, fecha em]
+const GP={
+ vh:['Voz de homem (pregação)',[['cg',100],['si',300,-2,1.5],['si',3000,2,1],['si',6000,-3,4]],[-25,3,2,15,150],[-55,-10,300],['Corta grave em 100 Hz: abaixo disso é só ronco e batida no microfone.','Agudo -3 em 6 kHz com Q estreito tira o “S” chiado. Se não chiar, deixe em 0.','Gate leve: só abaixa 10 dB e fecha devagar, para não picotar o fim das palavras.']],
+ vm:['Voz de mulher (pregação)',[['cg',150],['si',450,-3,4],['si',900,-3,2],['sh',5000,2]],[-25,3,2,15,150],[-55,-10,300],['Corta grave em 150 Hz: voz de mulher quase não tem nada abaixo disso.','900 Hz -3 tira o som fanho, “de telefone”.','Clareza em 5 kHz. Em voz de mais idade, evite subir 2 a 3 kHz: fica áspero.']],
+ vc:['Voz cantando (louvor)',[['cg',120],['si',300,-3,1.4],['si',4000,2,1],['sh',10000,1]],[-20,3,3,10,120],null,['Para homem, corta grave em 100. Para mulher, 150.','Se a voz sumir na banda, abaixe a banda antes de subir a voz.']],
+ sf:['Microfone sem fio',[['cg',100],['si',450,-4,4],['si',3000,2,1],['si',5300,-3,2]],[-25,3,0,15,150],[-45,-20,250],['Chiado de sem fio se resolve na origem: pilha nova, volume do receptor mais alto e GAIN da mesa mais baixo.','Compensação em 0, porque ela também sobe o chiado.','Agudo em Sino 5,3 kHz -3 disfarça o chiado. Se ainda chiar, use Corta agudo em 10 kHz.']],
+ vi:['Violão',[['cg',100],['si',200,-3,1.4],['si',3000,1,1],['sh',10000,1]],[-18,3,2,20,150],null,['O grave do violão briga com o baixo. Cortar em 200 Hz deixa o som limpo.']],
+ te:['Teclado',[['sh',120,-3],GZ(400),GZ(2000),GZ(8000)],null,null,['Grave do teclado -3 para não embolar com o baixo.','Teclado já vem comprimido: compressor desligado.']],
+ gu:['Guitarra',[['cg',100],['si',400,-2,1.4],['si',2500,1,1],['ca',8000]],null,null,['Corta agudo em 8 kHz tira o chiado do pedal.']],
+ bx:['Baixo',[['sh',80,2],['si',300,-2,1.4],['si',1000,1,1],['ca',5000]],[-20,4,3,20,150],null,['Bumbo e baixo moram no grave: nunca use corta grave neles.']],
+ bu:['Bumbo',[['si',60,3,1],['si',400,-4,2],['si',3000,2,1.4],['ca',8000]],[-15,4,2,10,100],[-35,-40,120],['400 Hz -4 tira o som de “caixa de papelão”. 3 kHz dá o ataque da batida.']],
+ cx:['Caixa',[['cg',100],['si',900,-2,2],['si',5000,2,1.4],['sh',10000,1]],[-15,3,2,10,120],[-35,-30,150],[]],
+ pr:['Pratos (overhead)',[['cg',200],GZ(400),GZ(2000),['sh',10000,1]],null,null,['Microfone de prato não precisa de grave: corte em 200 Hz.']],
+ ms:['Banda toda (master STEREO)',[['sh',80,0],['si',450,-3,1.4],GZ(3000),GZ(10000)],null,null,['No culto de 20/12, o pico de 450 Hz apareceu em todas as vozes: é a sala. Corte uma vez só aqui no master.','Não passe de -6 dB no master, senão o som fica oco.','Na 01V96: LAYER MASTER, SEL do STEREO, depois EQ.']],
+ sb:['Sub (saída AUX)',[['cg',30],GZ(400),GZ(2000),['ca',100]],null,null,['Mande só baixo e bumbo para o AUX do sub, em POST.','Corta agudo em 100 Hz: só o grave chega no sub.']]};
+const GV=['vh','vm','vc','sf'];
+const GPR={
+ chiado:['Chiado (“ssss”) no fundo',['Agudo nunca positivo: confira se o Volume do AGUDO tem sinal de menos.','Desligue (ON) um canal por vez até o chiado parar. Canal sem uso fica desligado.','Se for o sem fio: pilha nova, volume do receptor mais alto, GAIN da mesa mais baixo, antenas em pé.','Compensação do compressor em 0.','Se ainda chiar: AGUDO em Corta agudo, 10 kHz.']],
+ abaf:['Som abafado, “caixa de papelão”',['Meça: se tiver um morro de 300 a 900 Hz, corte ali.','Banda toda: master STEREO, MÉD-GRAVE no pico, -3 dB, Q 1,4.','Só uma voz: no canal dela, MÉD-GRAVE no pico, -3 a -5 dB.']],
+ estr:['Estridente, fura o ouvido',['MÉD-AGUDO do canal que incomoda: 3 kHz, -2 a -3 dB.','Em voz de mais idade, troque o brilho de 3 kHz por 5 kHz.']],
+ apito:['Apito (microfonia)',['Abaixe o fader do canal que apita, na hora.','No gráfico, apito é uma barra sozinha bem mais alta que as vizinhas.','Corte essa frequência com Q estreito (4 a 5) e -5 dB.','Microfone sempre atrás das caixas, nunca na frente.']],
+ pic:['Voz picotando',['É o gate. Abre com -55 dB, Corta -10 dB, Fecha em 300 ms.','Se continuar, desligue o gate. Voz de pregação quase nunca precisa.']],
+ emb:['Som embolado',['Corta grave em todos os canais, menos bumbo e baixo.','Teclado e violão: grave -3.','Volume geral um pouco mais baixo costuma soar mais limpo.']],
+ some:['Voz sumindo na banda',['Abaixe um pouco a banda antes de subir a voz.','Na voz: MÉD-AGUDO 3 kHz +2.','Ouça de fora da cabine: atrás do vidro o som engana.']],
+ fad:['Fader não muda o som (01V96)',['Veja o LAYER aceso embaixo à esquerda. Em REMOTE, os faders não mexem nos canais.','Aperte 1-16 (ou 17-32 para os canais de cima).']]};
+let gk='vh',gres=null;const ghist=[];
+const gfmt=(v,u)=>v==null?'—':(v>0?'+':v<0?'−':'')+(C.abs(v)%1?C.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:1}):C.abs(v))+u;
+function gband(b,i,mud){const[f,w,v,q]=b,cut=f=='cg'||f=='ca';return`<tr class="${mud?'mud':''}"><th>${GT[i]}${mud?'<small>da análise</small>':''}</th><td>${i==1||i==2?'Sino':GF[f]}</td><td>${hz(w)}</td><td>${cut?'—':gfmt(v||0,' dB')}</td><td>${cut||f=='sh'?'—':'Q '+String(q).replace('.',',')}</td></tr>`}
+function gcard(){const p=GP[gk],B=p[1].map(b=>[...b]),mud=[0,0,0,0];if(gres&&gres.k==gk)gres.f.forEach(x=>{B[x.t]=x.b;mud[x.t]=1});
+ const cp=p[2],gt=p[3],tab=(r)=>`<table class="gtb">${r.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
+ $('gcard').innerHTML=`<h3>${p[0]}</h3><div class="gsc"><table class="gtb geq"><tr><th>Aba</th><th>Formato</th><th>Onde</th><th>Volume</th><th>Largura</th></tr>${B.map((b,i)=>gband(b,i,mud[i])).join('')}</table></div>
+ <div class="g2"><div><h4>Compressor</h4>${cp?tab([['Aperta a partir de',cp[0]+' dB'],['Força',cp[1]+':1'],['Compensação',gfmt(cp[2],' dB')],['Ataque',cp[3]+' ms'],['Soltura',cp[4]+' ms']]):'<p>Desligado</p>'}</div><div><h4>Gate</h4>${gt?tab([['Abre com',gt[0]+' dB'],['Corta',gt[1]+' dB'],['Fecha em',gt[2]+' ms']]):'<p>Desligado</p>'}</div></div>
+ ${(gres&&gres.k==gk?gres.n:[]).concat(p[4]).map(t=>`<p class="gn">${t}</p>`).join('')}<p class="soft gs">Volume com sinal de menos (−) corta; sem sinal, aumenta. Na tela do programa, corte é um buraquinho para baixo na linha azul.</p>`}
+const g6=f=>{const a=fx_(f/1.0595),b=fx_(f*1.0595);return 10*C.log10(band_(avg,a,b)+1e-14)+3.4},gr=f=>f<1000?C.round(f/10)*10:C.round(f/100)*100;
+const g3=f=>{const a=fx_(f/1.1225),b=fx_(f*1.1225);return 10*C.log10(band_(avg,a,b)+1e-14)};
+const GC=[63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500];
+const gtab=f=>f<=800?1:f<=4500?2:3;
+function ganal(){medInit();ctx.resume();
+ if(!avg||sim&&!noise)return gsay('Primeiro toque em “Meu microfone” lá em cima e deixe o celular ouvindo a música uns 10 segundos.');
+ const L=GC.map(g3),mx=C.max(...L);if(mx<-85)return gsay('Está silencioso demais. Espere a banda ou a voz começar e tente de novo.');
+ const m=(a,b)=>{const v=GC.map((f,i)=>f>=a&&f<=b?L[i]:null).filter(x=>x!=null);return v.reduce((s,x)=>s+x,0)/v.length};
+ const F6=[],L6=[];for(let f=140;f<11000;f*=2**(1/6)){F6.push(f);L6.push(g6(f))}const pk=[];for(let i=3;i<F6.length-3;i++){if(L6[i]<L6[i-1]||L6[i]<L6[i+1])continue;const ref=([L6[i-3],L6[i-2],L6[i+2],L6[i+3]].reduce((a,b)=>a+b,0))/4,ex=L6[i]-ref-1.5;if(ex>=5&&L6[i]>mx-20)pk.push({f:gr(F6[i]),ex})}
+ pk.sort((a,b)=>b.ex-a.ex);const f=[],n=[],used={},voz=GV.includes(gk),q0=gk=='ms';
+ for(const p of pk.slice(0,3)){const t=gtab(p.f);if(used[t]){n.push(`Também tem um pico em ${hz(p.f)}. Corrija depois do primeiro, se ainda incomodar.`);continue}used[t]=1;const v=-C.min(6,C.max(3,C.round(p.ex*.7)));f.push({t,b:['si',p.f,v,4]});n.push(`Pico estreito em ${hz(p.f)}, ${C.round(p.ex)} dB acima das vizinhas: ${p.ex>=9?'pode ser começo de apito ou ':''}ressonância. Corte com Q estreito.`);
+  ghist.push({k:gk,f:p.f})}
+ const A=m(250,1000),P=m(2000,5000),H=m(6300,12500),Lo=m(63,100),M2=m(200,500),lim=voz?14:11;
+ if(A-P>lim&&used[1])n.push('Além do pico, o médio (250 a 1 kHz) está sobrando. Depois do primeiro corte, meça de novo.');
+ if(A-P>lim&&!used[1]){const fp=GC.filter(x=>x>=250&&x<=1000).reduce((a,x)=>g3(x)>g3(a)?x:a,250);used[1]=1;f.push({t:1,b:['si',fp,-3,1.4]});n.push(`Médio sobrando (morro em volta de ${hz(fp)}): som abafado.${voz?' Se for só fala, é normal ter mais médio: corte só se soar fanho.':''}`)}
+ if(P-A>3&&!used[2]){used[2]=1;f.push({t:2,b:['si',3000,-2,1]});n.push('Médio-agudo forte: som estridente. Tirei 2 dB em 3 kHz.')}
+ else if(A-P>8&&!used[2]&&gk!='te'&&gk!='sb'){used[2]=1;f.push({t:2,b:['si',3000,2,1]});n.push('Pouca clareza (2 a 5 kHz baixo): +2 dB em 3 kHz.')}
+ if(H>P+2&&!used[3]){used[3]=1;f.push({t:3,b:voz||gk=='sf'?['si',6000,-3,2]:['sh',8000,-2]});n.push('Agudo forte demais: chiado ou “S” estridente.')}
+ if(Lo>M2&&!['bx','bu','sb','te'].includes(gk)){f.push({t:0,b:q0?['sh',80,-3]:['cg',voz?120:100]});n.push('Grave sobrando (e o celular ainda capta pouco grave): som embolado.')}
+ const sala=[...new Set(ghist.filter(h=>h.k!=gk&&f.some(x=>x.b[0]=='si'&&x.b[3]==4&&C.abs(C.log2(h.f/x.b[1]))<.12)).map(h=>h.k))];
+ if(sala.length&&!q0)n.unshift(`Este pico também apareceu em ${sala.map(k=>GP[k][0].split(' (')[0].toLowerCase()).join(' e ')}: deve ser a sala. Corrija uma vez só no master (escolha “Banda toda”).`);
+ if(!f.length)n.push('Nenhuma sobra forte. Se no ouvido estiver bom, não mexa.');
+ gres={k:gk,f,n};gcard();gsay(f.length?`Pronto: ${f.length} ajuste${f.length>1?'s':''} marcado${f.length>1?'s':''} em amarelo na receita.`:'Medi e está equilibrado.');$('gcard').scrollIntoView({block:'nearest'})}
+const gsay=t=>$('gst').textContent=t;
+$('gch').innerHTML=Object.entries(GP).map(([k,p])=>`<button data-g="${k}">${p[0]}</button>`).join('');
+$('gpb').innerHTML=Object.entries(GPR).map(([k,p])=>`<button data-gp="${k}">${p[0]}</button>`).join('');
+const gpress=()=>document.querySelectorAll('[data-g]').forEach(b=>press(b,b.dataset.g==gk));
+$('gch').onclick=e=>{const k=e.target.dataset.g;if(!k)return;gk=k;gpress();gcard();gsay('')};
+$('gpb').onclick=e=>{const k=e.target.dataset.gp;if(!k)return;document.querySelectorAll('[data-gp]').forEach(b=>press(b,b.dataset.gp==k));const p=GPR[k];$('gpt').innerHTML=`<h4>${p[0]}</h4><ol>${p[1].map(t=>`<li>${t}</li>`).join('')}</ol>`};
+$('gan').onclick=ganal;window.__gav=(fn)=>{medInit();const P=new Float32Array(MF/2);for(let k=1;k<P.length;k++){const f=k*SR/MF;P[k]=10**(fn(f)/10)/C.max(1,f*.26*MF/SR)}avg=P;sim=false};gpress();gcard();
+}
 
 /* sub-abas das aulas e dos testes */
 let asub='l',tsub='o';
