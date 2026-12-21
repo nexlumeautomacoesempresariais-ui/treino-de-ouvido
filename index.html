@@ -170,7 +170,7 @@ main{min-height:calc(100vh - 140px)}
 <div id="mtf" hidden><div class="row" style="margin-top:14px"><h3 style="margin:0 auto 0 0">Equalizador da caixa</h3><button id="mdly">Achar atraso</button><button id="gau">Sugerir</button><button id="gby" aria-pressed="false">Sem equalizador</button><button id="gz">Zerar</button></div><div id="geq"></div><ol id="mst_"></ol></div></div>
 <div id="mrd"><div><b id="mdb">–</b><span id="mdu">dBA</span></div><div><b id="mpk">–</b><span id="mpl_">Maior pico</span></div><div><b id="mle">–</b>Média (Leq)</div><div><b id="mdl">–</b>Atraso</div><form id="mcf"><label for="mcv_">Calibrar com decibelímetro</label><span><input id="mcv_" type="text" inputmode="decimal" placeholder="85"><button>Usar</button></span></form></div></div><div id="guia"><h2>Guia de ajuste</h2><p class="soft">Escolha o que você está ajustando. Aparece a receita com os nomes do programa da mesa: Formato, Onde, Volume e Largura de cada aba, Compressor e Gate.</p>
 <div class="gstep"><b>1</b><span>O que está tocando ou o canal que você quer ajustar</span></div><div id="gch" class="gwrap"></div><div class="gcr"><label id="gcl" for="gcin">Canal na mesa:</label><input id="gcin" type="text" maxlength="40" placeholder="ex.: canal 4, ou SF1 canal 17"></div><p class="soft gs" style="margin:0 0 6px">Meus canais: escreva uma vez qual canal é de quem. Fica salvo neste aparelho.</p>
-<div class="gstep"><b>2</b><span>Com o microfone ligado (“Meu microfone”), meça de fora da cabine</span></div><div class="row"><button id="gan" class="hot">Analisar e dizer o que arrumar</button></div><p id="gst" role="status"></p>
+<div class="gstep"><b>2</b><span>Com o microfone ligado (“Meu microfone”), meça de fora da cabine. Deixe o som tocar uns 15 segundos sem encostar no celular</span></div><div class="row"><button id="gan" class="hot">Analisar e dizer o que arrumar</button></div><p id="gst" role="status"></p>
 <div id="gcard"></div>
 <div class="gstep"><b>3</b><span>Problema na hora? Toque no que está acontecendo</span></div><div id="gpb" class="gwrap"></div><div id="gpt"></div></div></div></section>
 
@@ -1456,17 +1456,24 @@ const g6=f=>{const a=fx_(f/1.0595),b=fx_(f*1.0595);return 10*C.log10(band_(avg,a
 const g3=f=>{const a=fx_(f/1.1225),b=fx_(f*1.1225);return 10*C.log10(band_(avg,a,b)+1e-14)};
 const GC=[63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500];
 const gtab=f=>f<=800?1:f<=4500?2:3;
+const F6=[];for(let f=140;f<11000;f*=2**(1/6))F6.push(f);
+const gring=[];let gsim=null;
+const gpk6=L6=>L6.map((v,i)=>i<3||i>=L6.length-3||v<L6[i-1]||v<L6[i+1]?0:v-([L6[i-3],L6[i-2],L6[i+2],L6[i+3]].reduce((a,b)=>a+b,0))/4);
+let gtap=-1e9;addEventListener('pointerdown',()=>{gtap=performance.now();gring.splice(-2)},true);
+setInterval(()=>{if(tab!='medir'||!avg||performance.now()-gtap<1500)return;if(gsim!==sim){gring.length=0;gsim=sim}const L3=GC.map(g3),L6=F6.map(g6);if(C.max(...L3)<-85)return;gring.push({L3,L6,e:gpk6(L6)});if(gring.length>60)gring.shift()},250);
+const gmean=k=>{const n=gring[0][k].length,o=new Array(n).fill(0);gring.forEach(r=>r[k].forEach((v,i)=>o[i]+=10**(v/10)));return o.map(v=>10*C.log10(v/gring.length+1e-14))};
 function ganal(){medInit();ctx.resume();
  if(!avg||sim&&!noise)return gsay('Primeiro toque em “Meu microfone” lá em cima e deixe o celular ouvindo a música uns 10 segundos.');
- const L=GC.map(g3),mx=C.max(...L);if(mx<-85)return gsay('Está silencioso demais. Espere a banda ou a voz começar e tente de novo.');
+ if(gring.length<32)return gsay(gring.length?`Ouvindo… deixe o som tocar mais uns ${C.ceil((32-gring.length)/4)} segundos e toque de novo.`:'Está silencioso demais. Espere a banda ou a voz começar e tente de novo.');
+ const L=gmean('L3'),mx=C.max(...L),L6=gmean('L6');
  const m=(a,b)=>{const v=GC.map((f,i)=>f>=a&&f<=b?L[i]:null).filter(x=>x!=null);return v.reduce((s,x)=>s+x,0)/v.length};
- const F6=[],L6=[];for(let f=140;f<11000;f*=2**(1/6)){F6.push(f);L6.push(g6(f))}const pk=[];for(let i=3;i<F6.length-3;i++){if(L6[i]<L6[i-1]||L6[i]<L6[i+1])continue;const ref=([L6[i-3],L6[i-2],L6[i+2],L6[i+3]].reduce((a,b)=>a+b,0))/4,ex=L6[i]-ref-1.5;if(ex>=5&&L6[i]>mx-20)pk.push({f:gr(F6[i]),ex})}
+ const pk=[],E=gpk6(L6);for(let i=3;i<F6.length-3;i++){const per=gring.filter(r=>r.e[i]>=4).length/gring.length,ex=E[i]-1.5;if(ex>=5&&per>=.6&&L6[i]>mx-20)pk.push({f:gr(F6[i]),ex:C.min(ex,15)})}
  pk.sort((a,b)=>b.ex-a.ex);const f=[],n=[],used={},voz=GV.includes(gk),q0=gk=='ms';
  for(const p of pk.slice(0,3)){const t=gtab(p.f);if(used[t]){n.push(`Também tem um pico em ${hz(p.f)}. Corrija depois do primeiro, se ainda incomodar.`);continue}used[t]=1;const v=-C.min(6,C.max(3,C.round(p.ex*.7)));f.push({t,b:['si',p.f,v,4]});n.push(`Pico estreito em ${hz(p.f)}, ${C.round(p.ex)} dB acima das vizinhas: ${p.ex>=9?'pode ser começo de apito ou ':''}ressonância. Corte com Q estreito.`);
   ghist.push({k:gk,f:p.f})}
  const A=m(250,1000),P=m(2000,5000),H=m(6300,12500),Lo=m(63,100),M2=m(200,500),lim=voz?14:11;
  if(A-P>lim&&used[1])n.push('Além do pico, o médio (250 a 1 kHz) está sobrando. Depois do primeiro corte, meça de novo.');
- if(A-P>lim&&!used[1]){const fp=GC.filter(x=>x>=250&&x<=1000).reduce((a,x)=>g3(x)>g3(a)?x:a,250);used[1]=1;f.push({t:1,b:['si',fp,-3,1.4]});n.push(`Médio sobrando (morro em volta de ${hz(fp)}): som abafado.${voz?' Se for só fala, é normal ter mais médio: corte só se soar fanho.':''}`)}
+ if(A-P>lim&&!used[1]){const fp=GC.filter(x=>x>=250&&x<=1000).reduce((a,x)=>L[GC.indexOf(x)]>L[GC.indexOf(a)]?x:a,250);used[1]=1;f.push({t:1,b:['si',fp,-3,1.4]});n.push(`Médio sobrando (morro em volta de ${hz(fp)}): som abafado.${voz?' Se for só fala, é normal ter mais médio: corte só se soar fanho.':''}`)}
  if(P-A>3&&!used[2]){used[2]=1;f.push({t:2,b:['si',3000,-2,1]});n.push('Médio-agudo forte: som estridente. Tirei 2 dB em 3 kHz.')}
  else if(A-P>8&&!used[2]&&gk!='te'&&gk!='sb'){used[2]=1;f.push({t:2,b:['si',3000,2,1]});n.push('Pouca clareza (2 a 5 kHz baixo): +2 dB em 3 kHz.')}
  if(H>P+2&&!used[3]){used[3]=1;f.push({t:3,b:voz||gk=='sf'?['si',6000,-3,2]:['sh',8000,-2]});n.push('Agudo forte demais: chiado ou “S” estridente.')}
@@ -1482,7 +1489,7 @@ function gpress(){document.querySelectorAll('[data-g]').forEach(b=>press(b,b.dat
 $('gch').onclick=e=>{const k=e.target.closest('[data-g]')?.dataset.g;if(!k)return;gk=k;gpress();gcard();gsay('')};
 $('gpb').onclick=e=>{const k=e.target.dataset.gp;if(!k)return;document.querySelectorAll('[data-gp]').forEach(b=>press(b,b.dataset.gp==k));const p=GPR[k];$('gpt').innerHTML=`<h4>${p[0]}</h4><ol>${p[1].map(t=>`<li>${t}</li>`).join('')}</ol>`};
 $('gcin').oninput=e=>{const v=e.target.value.trim().slice(0,40);S._ch={...(S._ch||{})};if(v)S._ch[gk]=v;else delete S._ch[gk];save();gchips();gcard()};gchips();
-$('gan').onclick=ganal;window.__gav=(fn)=>{medInit();const P=new Float32Array(MF/2);for(let k=1;k<P.length;k++){const f=k*SR/MF;P[k]=10**(fn(f)/10)/C.max(1,f*.26*MF/SR)}avg=P;sim=false};gpress();gcard();
+$('gan').onclick=ganal;window.__gring=gring;window.__gav=(fn)=>{medInit();const P=new Float32Array(MF/2);for(let k=1;k<P.length;k++){const f=k*SR/MF;P[k]=10**(fn(f)/10)/C.max(1,f*.26*MF/SR)}avg=P;sim=false};gpress();gcard();
 }
 
 /* sub-abas das aulas e dos testes */
